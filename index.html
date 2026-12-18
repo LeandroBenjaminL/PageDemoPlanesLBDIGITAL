@@ -1,0 +1,1710 @@
+<!DOCTYPE html>
+<html lang="es-AR" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LB. Digital — Leandro Benjamin | Soluciones Digitales Zona Sur</title>
+  <meta name="description" content="Hacé que tu negocio venda más por WhatsApp y destaque en Google Maps, sin pagar comisiones. Catálogos digitales, Agentes IA y Webs modernas para comercios de Quilmes y Berazategui." />
+
+  <!-- Google Fonts: Plus Jakarta Sans & Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+            display: ['Plus Jakarta Sans', 'Inter', 'system-ui', 'sans-serif'],
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    /* =========================================================
+       VARIABLES DE TEMA (MODO CLARO Y MODO OSCURO OBSIDIANA)
+    ========================================================== */
+    :root {
+      --bg-page: #F8FAFC;
+      --bg-surface: #FFFFFF;
+      --bg-surface-2: #F1F5F9;
+      --bg-glass: rgba(255, 255, 255, 0.84);
+      --border-subtle: rgba(15, 23, 42, 0.10);
+      --border-strong: rgba(99, 102, 241, 0.35);
+      --text-primary: #0F172A;
+      --text-secondary: #475569;
+      --text-muted: #64748B;
+      --accent-indigo: #6366F1;
+      --accent-violet: #8B5CF6;
+      --accent-emerald: #10B981;
+      --accent-cyan: #06B6D4;
+      --shadow-card: 0 4px 20px -2px rgba(15, 23, 42, 0.06), 0 1px 3px rgba(15, 23, 42, 0.04);
+      --shadow-glow: 0 12px 32px -8px rgba(99, 102, 241, 0.22);
+      --wa-bg: #EFEAE2;
+      --wa-dot: rgba(15, 23, 42, 0.06);
+      --wa-bubble-in: #FFFFFF;
+      --wa-bubble-out: #D9FDD3;
+      --wa-text: #111B21;
+    }
+
+    [data-theme="dark"] {
+      --bg-page: #070B14;
+      --bg-surface: #0F172A;
+      --bg-surface-2: #162033;
+      --bg-glass: rgba(11, 17, 32, 0.82);
+      --border-subtle: rgba(148, 163, 184, 0.16);
+      --border-strong: rgba(139, 92, 246, 0.50);
+      --text-primary: #F8FAFC;
+      --text-secondary: #CBD5E1;
+      --text-muted: #94A3B8;
+      --shadow-card: 0 10px 30px -6px rgba(0, 0, 0, 0.55);
+      --shadow-glow: 0 12px 36px -6px rgba(99, 102, 241, 0.32);
+      --wa-bg: #0B141A;
+      --wa-dot: rgba(255, 255, 255, 0.04);
+      --wa-bubble-in: #1F2C34;
+      --wa-bubble-out: #005C4B;
+      --wa-text: #E9EDEF;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      background-color: var(--bg-page);
+      color: var(--text-primary);
+      transition: background-color 0.25s ease, color 0.25s ease;
+    }
+
+    .surface {
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      box-shadow: var(--shadow-card);
+      transition: background-color 0.25s ease, border-color 0.25s ease, transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .surface-2 {
+      background-color: var(--bg-surface-2);
+      border: 1px solid var(--border-subtle);
+      transition: background-color 0.25s ease, border-color 0.25s ease;
+    }
+
+    .glass-nav {
+      background-color: var(--bg-glass);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .card-hover:hover {
+      border-color: var(--border-strong);
+      box-shadow: var(--shadow-glow);
+      transform: translateY(-2px);
+    }
+
+    .text-main { color: var(--text-primary); }
+    .text-sub { color: var(--text-secondary); }
+    .text-mute { color: var(--text-muted); }
+
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+    /* Hero animado vibrante */
+    @keyframes gradientShift {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+    .hero-bg {
+      background: linear-gradient(135deg, #070B14 0%, #131B3A 45%, #1E1342 75%, #071A24 100%);
+      background-size: 220% 220%;
+      animation: gradientShift 14s ease infinite;
+    }
+
+    /* Fondo realista de chat WhatsApp */
+    .wa-chat-bg {
+      background-color: var(--wa-bg);
+      background-image: radial-gradient(var(--wa-dot) 1px, transparent 1px);
+      background-size: 18px 18px;
+    }
+
+    /* Animación escribiendo */
+    @keyframes dotBounce {
+      0%, 80%, 100% { opacity: 0.25; transform: translateY(0); }
+      40% { opacity: 1; transform: translateY(-2px); }
+    }
+    .typing-dot {
+      display: inline-block;
+      animation: dotBounce 1.1s infinite both;
+    }
+    .typing-dot:nth-child(2) { animation-delay: 0.16s; }
+    .typing-dot:nth-child(3) { animation-delay: 0.32s; }
+
+    /* Flash de sincronización en Demo 4 */
+    @keyframes syncGlow {
+      0% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.55); }
+      100% { box-shadow: 0 0 0 12px rgba(16, 185, 129, 0); }
+    }
+    .sync-glow { animation: syncGlow 0.6s ease-out; }
+
+    /* Inputs adaptativos al tema */
+    .themed-input {
+      background-color: var(--bg-surface-2);
+      color: var(--text-primary);
+      border: 1px solid var(--border-subtle);
+    }
+    .themed-input:focus {
+      outline: none;
+      border-color: #6366F1;
+      box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.18);
+    }
+  </style>
+</head>
+<body class="font-sans antialiased overflow-x-hidden">
+
+  <!-- =========================================================
+       NAVBAR FIJA GLASSMORPHISM
+  ========================================================== -->
+  <header class="sticky top-0 z-40 glass-nav">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-2 sm:gap-4">
+      <!-- Logo LB. Digital -->
+      <a href="#inicio" class="flex items-center gap-2.5 shrink-0 group">
+        <span class="w-9 h-9 rounded-xl bg-gradient-to-br from-[#6366F1] via-[#8B5CF6] to-[#06B6D4] text-white font-display font-extrabold text-sm flex items-center justify-center shadow-md shadow-indigo-500/25">
+          LB.
+        </span>
+        <div class="leading-tight">
+          <span class="block font-display font-extrabold text-sm sm:text-base text-main tracking-tight">LB. Digital</span>
+          <span class="block text-[11px] font-medium text-mute">Leandro Benjamin · Zona Sur</span>
+        </div>
+      </a>
+
+      <!-- Links Desktop -->
+      <nav class="hidden md:flex items-center gap-1" aria-label="Navegación principal">
+        <a href="#demos" class="px-3.5 py-2 rounded-xl text-sm font-bold text-[#6366F1] bg-indigo-500/10 hover:bg-indigo-500/15 transition-colors flex items-center gap-2">
+          <span class="w-2 h-2 rounded-full bg-[#10B981]"></span>
+          Demos
+        </a>
+        <a href="#servicios" class="px-3.5 py-2 rounded-xl text-sm font-semibold text-sub hover:text-main transition-colors">Servicios</a>
+        <a href="#como-trabajo" class="px-3.5 py-2 rounded-xl text-sm font-semibold text-sub hover:text-main transition-colors">Cómo trabajo</a>
+        <a href="#preguntas" class="px-3.5 py-2 rounded-xl text-sm font-semibold text-sub hover:text-main transition-colors">Preguntas</a>
+      </nav>
+
+      <!-- Acciones derecha: Toggle Tema + Mi QR + WhatsApp -->
+      <div class="flex items-center gap-2 shrink-0">
+        <!-- Toggle Modo Oscuro / Claro -->
+        <button
+          id="theme-toggle-btn"
+          type="button"
+          aria-label="Cambiar entre modo claro y modo oscuro"
+          title="Cambiar tema (Claro / Oscuro)"
+          class="w-9 h-9 rounded-xl surface-2 flex items-center justify-center text-main hover:border-[#6366F1] transition-colors cursor-pointer"
+        >
+          <!-- Ícono Luna (se muestra en modo claro) -->
+          <svg id="icon-moon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+          </svg>
+          <!-- Ícono Sol (se muestra en modo oscuro) -->
+          <svg id="icon-sun" class="hidden" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#FBBF24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="5"></circle>
+            <line x1="12" y1="1" x2="12" y2="3"></line>
+            <line x1="12" y1="21" x2="12" y2="23"></line>
+            <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+            <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+            <line x1="1" y1="12" x2="3" y2="12"></line>
+            <line x1="21" y1="12" x2="23" y2="12"></line>
+            <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+            <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+          </svg>
+        </button>
+
+        <!-- Botón WhatsApp Oficial (SVG inline blanco puro #FFFFFF sobre #25D366) -->
+        <a
+          href="https://wa.me/5491171659714?text=Hola%20Leandro%2C%20vi%20tu%20web%20LB.%20Digital%20y%20quiero%20consultar%20para%20mi%20comercio."
+          target="_blank"
+          rel="noopener noreferrer"
+          class="px-3.5 sm:px-4 py-2 rounded-xl bg-[#25D366] hover:bg-[#1EBE5D] text-white text-xs sm:text-sm font-bold shadow-md shadow-emerald-500/25 transition-all flex items-center gap-2"
+        >
+          <svg width="18" height="18" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" class="shrink-0">
+            <path fill="#FFFFFF" d="M16.004 3.2C8.944 3.2 3.2 8.94 3.2 16c0 2.256.59 4.458 1.71 6.396L3.1 28.9l6.678-1.75A12.74 12.74 0 0 0 16.004 28.8C23.06 28.8 28.8 23.06 28.8 16S23.06 3.2 16.004 3.2Zm0 23.43c-1.996 0-3.946-.536-5.646-1.55l-.405-.24-3.963 1.038 1.058-3.864-.263-.42A10.57 10.57 0 0 1 5.37 16c0-5.864 4.77-10.634 10.634-10.634 5.862 0 10.63 4.77 10.63 10.634 0 5.862-4.768 10.63-10.63 10.63Zm5.83-7.958c-.32-.16-1.89-.933-2.183-1.04-.292-.106-.505-.16-.718.16-.213.32-.825 1.04-1.012 1.253-.186.213-.373.24-.692.08-.32-.16-1.35-.498-2.572-1.588-.951-.848-1.594-1.896-1.78-2.216-.187-.32-.02-.493.14-.652.144-.143.32-.373.48-.56.16-.186.213-.32.32-.533.106-.213.053-.4-.027-.56-.08-.16-.718-1.732-.984-2.37-.26-.623-.523-.54-.718-.55l-.612-.01c-.213 0-.56.08-.852.4-.293.32-1.118 1.093-1.118 2.666 0 1.573 1.145 3.093 1.305 3.306.16.213 2.253 3.44 5.458 4.823.763.33 1.358.526 1.822.673.765.243 1.462.208 2.012.126.614-.092 1.89-.773 2.156-1.52.266-.746.266-1.386.186-1.52-.08-.133-.292-.213-.612-.373Z"/>
+          </svg>
+          <span>WhatsApp</span>
+        </a>
+      </div>
+    </div>
+
+    <!-- Barra rápida móvil -->
+    <div class="md:hidden border-t border-[var(--border-subtle)] px-4 py-2 flex items-center gap-2 overflow-x-auto no-scrollbar">
+      <a href="#demos" class="shrink-0 px-3 py-1 rounded-full bg-gradient-to-r from-[#6366F1] to-[#8B5CF6] text-white text-xs font-bold">Demos en Vivo</a>
+      <a href="#servicios" class="shrink-0 px-3 py-1 rounded-full surface-2 text-sub text-xs font-semibold">Servicios</a>
+      <a href="#como-trabajo" class="shrink-0 px-3 py-1 rounded-full surface-2 text-sub text-xs font-semibold">Cómo trabajo</a>
+      <a href="#preguntas" class="shrink-0 px-3 py-1 rounded-full surface-2 text-sub text-xs font-semibold">Preguntas</a>
+    </div>
+  </header>
+
+  <!-- =========================================================
+       HERO DE ALTO IMPACTO
+  ========================================================== -->
+  <section id="inicio" class="hero-bg text-white relative overflow-hidden">
+    <div class="absolute -top-24 right-0 w-96 h-96 rounded-full bg-[#6366F1]/25 blur-3xl pointer-events-none"></div>
+    <div class="absolute -bottom-24 -left-16 w-96 h-96 rounded-full bg-[#06B6D4]/20 blur-3xl pointer-events-none"></div>
+
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-14 sm:py-20 lg:py-24 relative z-10">
+      <div class="max-w-3xl">
+        <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/10 border border-white/15 text-xs sm:text-sm font-semibold text-cyan-200 mb-6 backdrop-blur-md">
+          <span class="w-2 h-2 rounded-full bg-[#10B981] animate-pulse"></span>
+          <span>Soluciones Digitales para Comercios · Quilmes y Berazategui</span>
+        </div>
+
+        <h1 class="font-display text-3xl sm:text-5xl font-extrabold tracking-tight leading-[1.1] text-white mb-5">
+          Hacé que tu negocio venda más por WhatsApp y destaque en Google Maps, <span class="text-transparent bg-clip-text bg-gradient-to-r from-[#10B981] via-[#06B6D4] to-[#A78BFA]">sin pagar comisiones</span>.
+        </h1>
+
+        <p class="text-base sm:text-lg text-slate-300 leading-relaxed mb-8 max-w-2xl">
+          Catálogos web interactivos, Agentes con Inteligencia Artificial que atienden 24/7 y optimización profesional de Google Maps para comercios locales. Todo listo para usar, trato directo y sin intermediarios.
+        </p>
+
+        <!-- 2 CTAs -->
+        <div class="flex flex-col sm:flex-row gap-3.5 mb-10">
+          <a
+            href="#demos"
+            class="inline-flex items-center justify-center gap-2.5 px-6 py-4 rounded-2xl bg-gradient-to-r from-[#6366F1] via-[#8B5CF6] to-[#06B6D4] hover:opacity-95 text-white font-display font-bold text-sm sm:text-base shadow-lg shadow-indigo-900/50 transition-all"
+          >
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="10"></circle>
+              <polygon points="10 8 16 12 10 16 10 8" fill="#FFFFFF"></polygon>
+            </svg>
+            Probar Demos en Vivo
+          </a>
+          <a
+            href="https://wa.me/5491171659714?text=Hola%20Leandro%2C%20quiero%20consultar%20por%20una%20soluci%C3%B3n%20digital%20para%20mi%20negocio."
+            target="_blank"
+            rel="noopener noreferrer"
+            class="inline-flex items-center justify-center gap-2.5 px-6 py-4 rounded-2xl bg-white/10 hover:bg-white/15 border border-white/20 text-white font-bold text-sm sm:text-base backdrop-blur-md transition-colors"
+          >
+            <svg width="20" height="20" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+              <path fill="#25D366" d="M16.004 3.2C8.944 3.2 3.2 8.94 3.2 16c0 2.256.59 4.458 1.71 6.396L3.1 28.9l6.678-1.75A12.74 12.74 0 0 0 16.004 28.8C23.06 28.8 28.8 23.06 28.8 16S23.06 3.2 16.004 3.2Z"/>
+              <path fill="#FFFFFF" d="M21.834 18.672c-.32-.16-1.89-.933-2.183-1.04-.292-.106-.505-.16-.718.16-.213.32-.825 1.04-1.012 1.253-.186.213-.373.24-.692.08-.32-.16-1.35-.498-2.572-1.588-.951-.848-1.594-1.896-1.78-2.216-.187-.32-.02-.493.14-.652.144-.143.32-.373.48-.56.16-.186.213-.32.32-.533.106-.213.053-.4-.027-.56-.08-.16-.718-1.732-.984-2.37-.26-.623-.523-.54-.718-.55l-.612-.01c-.213 0-.56.08-.852.4-.293.32-1.118 1.093-1.118 2.666 0 1.573 1.145 3.093 1.305 3.306.16.213 2.253 3.44 5.458 4.823.763.33 1.358.526 1.822.673.765.243 1.462.208 2.012.126.614-.092 1.89-.773 2.156-1.52.266-.746.266-1.386.186-1.52-.08-.133-.292-.213-.612-.373Z"/>
+            </svg>
+            Consultar por WhatsApp
+          </a>
+        </div>
+
+        <!-- 3 Badges de Valor -->
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 max-w-2xl">
+          <div class="flex items-center gap-2.5 px-4 py-3 rounded-2xl bg-white/[0.06] border border-white/10 text-xs sm:text-sm font-semibold text-slate-100">
+            <span class="w-2.5 h-2.5 rounded-full bg-[#10B981] shrink-0"></span>
+            <span>Pago único</span>
+          </div>
+          <div class="flex items-center gap-2.5 px-4 py-3 rounded-2xl bg-white/[0.06] border border-white/10 text-xs sm:text-sm font-semibold text-slate-100">
+            <span class="w-2.5 h-2.5 rounded-full bg-[#06B6D4] shrink-0"></span>
+            <span>Entrega rápida 48-72hs</span>
+          </div>
+          <div class="flex items-center gap-2.5 px-4 py-3 rounded-2xl bg-white/[0.06] border border-white/10 text-xs sm:text-sm font-semibold text-slate-100">
+            <span class="w-2.5 h-2.5 rounded-full bg-[#A78BFA] shrink-0"></span>
+            <span>0% comisiones por pedido</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       CENTRO DE 4 DEMOS INTERACTIVAS
+  ========================================================== -->
+  <section id="demos" class="max-w-6xl mx-auto px-4 sm:px-6 py-14 sm:py-20">
+    <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-6">
+      <div>
+        <span class="inline-block text-xs font-extrabold uppercase tracking-wider text-[#6366F1] mb-1.5">
+          Centro Interactivo en Vivo
+        </span>
+        <h2 class="font-display text-2xl sm:text-4xl font-extrabold text-main tracking-tight">
+          Probá las 4 soluciones antes de contratar
+        </h2>
+      </div>
+      <p class="text-sm text-sub max-w-md">
+        Tocá cada pestaña para cambiar de demo. Todo es interactivo: armá pedidos, entrená la IA o editá precios en tiempo real.
+      </p>
+    </div>
+
+    <!-- Badge de aclaración visible -->
+    <div class="rounded-2xl bg-indigo-500/10 border border-indigo-500/25 px-4 py-3.5 mb-7 flex items-start gap-3">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#6366F1" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="shrink-0 mt-0.5" aria-hidden="true">
+        <circle cx="12" cy="12" r="10"></circle>
+        <line x1="12" y1="16" x2="12" y2="12"></line>
+        <line x1="12" y1="8" x2="12.01" y2="8"></line>
+      </svg>
+      <p class="text-xs sm:text-sm text-main leading-relaxed">
+        <strong class="font-bold text-[#6366F1]">Demos visuales interactivas de muestra —</strong> Todo se personaliza 100% con la marca, colores y productos de tu negocio.
+      </p>
+    </div>
+
+    <!-- 4 PESTAÑAS GRANDES DE DEMOS -->
+    <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 mb-7" role="tablist">
+      <button type="button" data-demo-tab="catalogo" class="demo-tab-btn text-left p-4 rounded-2xl border-2 transition-all cursor-pointer bg-gradient-to-br from-[#6366F1] to-[#8B5CF6] border-transparent text-white shadow-lg shadow-indigo-500/25">
+        <div class="flex items-center justify-between mb-1.5">
+          <span class="text-lg">🛒</span>
+          <span class="px-2 py-0.5 rounded-full bg-white/20 text-white text-[10px] font-extrabold uppercase">Demo 1</span>
+        </div>
+        <span class="block font-display font-extrabold text-sm sm:text-base">Catálogo a WhatsApp</span>
+        <span class="block text-[11px] opacity-85 mt-0.5">3 rubros + carrito real</span>
+      </button>
+
+      <button type="button" data-demo-tab="ia" class="demo-tab-btn text-left p-4 rounded-2xl border-2 transition-all cursor-pointer surface text-main hover:border-[#6366F1]">
+        <div class="flex items-center justify-between mb-1.5">
+          <span class="text-lg">🤖</span>
+          <span class="px-2 py-0.5 rounded-full bg-indigo-500/15 text-[#6366F1] text-[10px] font-extrabold uppercase">Demo 2</span>
+        </div>
+        <span class="block font-display font-extrabold text-sm sm:text-base">Agente IA 24/7</span>
+        <span class="block text-[11px] text-mute mt-0.5">Entrenable en vivo</span>
+      </button>
+
+      <button type="button" data-demo-tab="maps" class="demo-tab-btn text-left p-4 rounded-2xl border-2 transition-all cursor-pointer surface text-main hover:border-[#6366F1]">
+        <div class="flex items-center justify-between mb-1.5">
+          <span class="text-lg">📍</span>
+          <span class="px-2 py-0.5 rounded-full bg-emerald-500/15 text-[#10B981] text-[10px] font-extrabold uppercase">Demo 3</span>
+        </div>
+        <span class="block font-display font-extrabold text-sm sm:text-base">Google Maps + QR</span>
+        <span class="block text-[11px] text-mute mt-0.5">Antes vs. Después</span>
+      </button>
+
+      <button type="button" data-demo-tab="web" class="demo-tab-btn text-left p-4 rounded-2xl border-2 transition-all cursor-pointer surface text-main hover:border-[#6366F1]">
+        <div class="flex items-center justify-between mb-1.5">
+          <span class="text-lg">⚡</span>
+          <span class="px-2 py-0.5 rounded-full bg-cyan-500/15 text-[#06B6D4] text-[10px] font-extrabold uppercase">Demo 4</span>
+        </div>
+        <span class="block font-display font-extrabold text-sm sm:text-base">Web Futurista + Panel</span>
+        <span class="block text-[11px] text-mute mt-0.5">AURA &amp; Pedidos en vivo</span>
+      </button>
+    </div>
+
+    <!-- =======================================================
+         PANEL DEMO 1: CATÁLOGO DIGITAL A WHATSAPP
+    ======================================================== -->
+    <div id="demo-panel-catalogo" class="demo-panel surface rounded-3xl p-4 sm:p-7">
+      <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 pb-5 border-b border-[var(--border-subtle)]">
+        <div>
+          <span class="text-[11px] font-extrabold uppercase tracking-wider text-[#6366F1]">Demo 1 · 3 Rubros Locales</span>
+          <h3 class="font-display text-lg sm:text-2xl font-extrabold text-main">Catálogo Digital con Pedido Armado a WhatsApp</h3>
+        </div>
+        <div class="flex flex-wrap gap-2" id="rubro-buttons">
+          <button type="button" data-rubro="panaderia" class="rubro-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold bg-[#6366F1] text-white cursor-pointer transition-all">🥐 Panadería &amp; Miga</button>
+          <button type="button" data-rubro="pizzeria" class="rubro-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold surface-2 text-sub cursor-pointer transition-all">🍕 Pizzería &amp; Rotisería</button>
+          <button type="button" data-rubro="pasteleria" class="rubro-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold surface-2 text-sub cursor-pointer transition-all">🎂 Pastelería a Pedido</button>
+        </div>
+      </div>
+
+      <!-- Categorías -->
+      <div id="d1-categories" class="flex items-center gap-2 overflow-x-auto no-scrollbar py-4"></div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+        <!-- Grilla de productos -->
+        <div id="d1-products-grid" class="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-4"></div>
+
+        <!-- Carrito en vivo + Vista previa WhatsApp -->
+        <div class="lg:col-span-5 surface-2 rounded-2xl p-4 sm:p-5 space-y-4">
+          <div class="flex items-center justify-between">
+            <div>
+              <span class="block text-[10px] font-extrabold uppercase tracking-wider text-[#10B981]">Carrito en vivo</span>
+              <h4 id="d1-cart-title" class="font-display font-extrabold text-base text-main">Panadería &amp; Miga</h4>
+            </div>
+            <button id="d1-clear-cart" type="button" class="text-xs font-bold text-rose-500 hover:underline cursor-pointer">Vaciar</button>
+          </div>
+
+          <div id="d1-cart-items" class="space-y-2 max-h-44 overflow-y-auto pr-1"></div>
+
+          <div class="pt-3 border-t border-[var(--border-subtle)] flex items-center justify-between">
+            <span class="text-sm font-bold text-sub">Subtotal estimado</span>
+            <span id="d1-cart-total" class="font-display text-xl font-extrabold text-main">$0</span>
+          </div>
+
+          <!-- Vista previa exacta del mensaje WhatsApp -->
+          <div class="wa-chat-bg rounded-2xl p-3 border border-[var(--border-subtle)]">
+            <span class="block text-[10px] font-bold uppercase tracking-wider text-mute mb-1.5">Mensaje listo para WhatsApp:</span>
+            <div class="rounded-xl rounded-tr-none p-3 text-xs leading-relaxed shadow-sm" style="background-color: var(--wa-bubble-out); color: var(--wa-text);">
+              <pre id="d1-wa-preview" class="whitespace-pre-wrap font-sans"></pre>
+            </div>
+          </div>
+
+          <button id="d1-send-wa" type="button" class="w-full py-3.5 px-4 rounded-xl bg-[#25D366] hover:bg-[#1EBE5D] text-white font-display font-bold text-sm shadow-md shadow-emerald-500/25 transition-all flex items-center justify-center gap-2 cursor-pointer">
+            <svg width="18" height="18" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+              <path fill="#FFFFFF" d="M16.004 3.2C8.944 3.2 3.2 8.94 3.2 16c0 2.256.59 4.458 1.71 6.396L3.1 28.9l6.678-1.75A12.74 12.74 0 0 0 16.004 28.8C23.06 28.8 28.8 23.06 28.8 16S23.06 3.2 16.004 3.2Zm0 23.43c-1.996 0-3.946-.536-5.646-1.55l-.405-.24-3.963 1.038 1.058-3.864-.263-.42A10.57 10.57 0 0 1 5.37 16c0-5.864 4.77-10.634 10.634-10.634 5.862 0 10.63 4.77 10.63 10.634 0 5.862-4.768 10.63-10.63 10.63Zm5.83-7.958c-.32-.16-1.89-.933-2.183-1.04-.292-.106-.505-.16-.718.16-.213.32-.825 1.04-1.012 1.253-.186.213-.373.24-.692.08-.32-.16-1.35-.498-2.572-1.588-.951-.848-1.594-1.896-1.78-2.216-.187-.32-.02-.493.14-.652.144-.143.32-.373.48-.56.16-.186.213-.32.32-.533.106-.213.053-.4-.027-.56-.08-.16-.718-1.732-.984-2.37-.26-.623-.523-.54-.718-.55l-.612-.01c-.213 0-.56.08-.852.4-.293.32-1.118 1.093-1.118 2.666 0 1.573 1.145 3.093 1.305 3.306.16.213 2.253 3.44 5.458 4.823.763.33 1.358.526 1.822.673.765.243 1.462.208 2.012.126.614-.092 1.89-.773 2.156-1.52.266-.746.266-1.386.186-1.52-.08-.133-.292-.213-.612-.373Z"/>
+            </svg>
+            <span>Probar Envío a WhatsApp</span>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- =======================================================
+         PANEL DEMO 2: AGENTE IA CONVERSACIONAL 24/7
+    ======================================================== -->
+    <div id="demo-panel-ia" class="demo-panel hidden surface rounded-3xl p-4 sm:p-7">
+      <div class="pb-5 border-b border-[var(--border-subtle)] mb-6">
+        <div class="flex flex-wrap items-center gap-2 mb-1.5">
+          <span class="px-2.5 py-0.5 rounded-full bg-indigo-500/15 text-[#6366F1] text-[11px] font-extrabold uppercase">Lenguaje Natural · No es un bot rígido</span>
+          <span class="px-2.5 py-0.5 rounded-full bg-emerald-500/15 text-[#10B981] text-[11px] font-extrabold uppercase">Aprende en tiempo real</span>
+        </div>
+        <h3 class="font-display text-xl sm:text-2xl font-extrabold text-main">Agente IA Conversacional 24/7 (Entrenable en vivo)</h3>
+        <p class="text-sm text-sub mt-1">
+          Preguntale libremente a la izquierda o <strong>agregá una regla/promo nueva en el Cerebro de la IA</strong> a la derecha y comprobá al instante cómo responde con lo que aprendió.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+        <!-- Chat estilo WhatsApp -->
+        <div class="lg:col-span-7 rounded-3xl border border-[var(--border-subtle)] overflow-hidden shadow-lg">
+          <div class="bg-[#075E54] text-white px-4 py-3 flex items-center justify-between">
+            <div class="flex items-center gap-3">
+              <div class="w-10 h-10 rounded-full bg-white/15 flex items-center justify-center text-lg font-bold relative">
+                🤖
+                <span class="w-2.5 h-2.5 rounded-full bg-[#25D366] border-2 border-[#075E54] absolute bottom-0 right-0"></span>
+              </div>
+              <div class="leading-tight">
+                <span class="block font-bold text-sm">Agente IA · Tu Comercio ✓</span>
+                <span id="d2-ia-status" class="block text-[11px] text-emerald-200">en línea · aprende de tu negocio</span>
+              </div>
+            </div>
+            <button id="d2-reset-chat" type="button" class="px-2.5 py-1 rounded-lg bg-white/15 hover:bg-white/25 text-[11px] font-bold cursor-pointer">Reiniciar</button>
+          </div>
+
+          <div id="d2-chat-messages" class="wa-chat-bg h-[340px] overflow-y-auto p-4 space-y-3 text-sm"></div>
+
+          <!-- Botones rápidos -->
+          <div class="surface-2 px-3.5 py-2.5 border-t border-[var(--border-subtle)]">
+            <span class="block text-[10px] font-bold uppercase tracking-wider text-mute mb-2">Consultas rápidas de prueba:</span>
+            <div class="flex flex-wrap gap-1.5" id="d2-quick-prompts">
+              <button type="button" data-prompt="¿Cuánto salen 2 docenas de triples de jamón y queso?" class="d2-prompt-btn px-2.5 py-1.5 rounded-lg surface text-[11px] font-semibold text-main hover:border-[#6366F1] cursor-pointer">🥪 2 doc. jamón y queso</button>
+              <button type="button" data-prompt="¿Hacen envíos a Quilmes y Berazategui? ¿Horarios?" class="d2-prompt-btn px-2.5 py-1.5 rounded-lg surface text-[11px] font-semibold text-main hover:border-[#6366F1] cursor-pointer">🛵 Envíos y horarios</button>
+              <button type="button" data-prompt="¿Tienen alguna promo hoy en efectivo o sin TACC?" class="d2-prompt-btn px-2.5 py-1.5 rounded-lg surface text-[11px] font-semibold text-[#10B981] hover:border-[#10B981] cursor-pointer">✨ ¿Promo hoy / Sin TACC?</button>
+              <button type="button" data-prompt="Quiero reservar un turno para mañana a las 17 hs" class="d2-prompt-btn px-2.5 py-1.5 rounded-lg surface text-[11px] font-semibold text-main hover:border-[#6366F1] cursor-pointer">📅 Reservar turno</button>
+            </div>
+          </div>
+
+          <form id="d2-chat-form" class="surface p-3 flex items-center gap-2 border-t border-[var(--border-subtle)]">
+            <input id="d2-chat-input" type="text" placeholder="Escribí cualquier pregunta libre..." class="flex-1 px-4 py-2.5 rounded-xl themed-input text-xs sm:text-sm" />
+            <button type="submit" class="px-4 py-2.5 rounded-xl bg-[#25D366] hover:bg-[#1EBE5D] text-white font-bold text-xs sm:text-sm cursor-pointer shrink-0">Enviar</button>
+          </form>
+        </div>
+
+        <!-- Cerebro de la IA (Entrenalo en vivo) -->
+        <div class="lg:col-span-5 rounded-3xl bg-[#0B1120] text-white p-5 sm:p-6 border border-indigo-500/30 shadow-xl">
+          <div class="flex items-center justify-between mb-4">
+            <div>
+              <span class="block text-[10px] font-extrabold uppercase tracking-wider text-cyan-400">Entrenamiento en Vivo</span>
+              <h4 class="font-display text-lg font-extrabold">Cerebro de la IA</h4>
+            </div>
+            <span class="px-2.5 py-1 rounded-full bg-emerald-500/20 text-emerald-300 text-[10px] font-extrabold">ACTIVO</span>
+          </div>
+
+          <div class="space-y-2 mb-5 text-xs">
+            <div class="rounded-xl bg-white/[0.06] border border-white/10 p-3">
+              <strong class="text-indigo-300 block mb-0.5">📋 Base cargada del comercio</strong>
+              <span class="text-slate-300">Triples clásicos $18.500/doc · Especiales $22.500/doc · Pizzas desde $13.500 · Turnos Lun a Sáb 09 a 20 hs · Envíos en Quilmes y Berazategui ($1.800).</span>
+            </div>
+          </div>
+
+          <form id="d2-train-form" class="rounded-2xl bg-slate-900/90 border border-indigo-500/40 p-4 space-y-3">
+            <label for="d2-train-input" class="block text-xs font-bold text-indigo-300 uppercase tracking-wide">
+              Enseñale una promo o regla nueva ahora:
+            </label>
+            <div class="flex flex-wrap gap-1.5">
+              <button type="button" data-train-sample="Hoy 20% OFF pagando en efectivo" class="d2-sample-btn px-2 py-1 rounded-md bg-white/10 hover:bg-white/20 text-[10px] text-slate-200 cursor-pointer">+ "Hoy 20% OFF en efectivo"</button>
+              <button type="button" data-train-sample="Tenemos opciones sin TACC certificadas" class="d2-sample-btn px-2 py-1 rounded-md bg-white/10 hover:bg-white/20 text-[10px] text-slate-200 cursor-pointer">+ "Tenemos sin TACC"</button>
+            </div>
+            <div class="flex gap-2">
+              <input id="d2-train-input" type="text" placeholder="Ej: Hoy 20% off pagando en efectivo..." class="flex-1 px-3 py-2 rounded-xl bg-slate-950 border border-slate-700 text-xs text-white placeholder-slate-500 focus:outline-none focus:border-[#06B6D4]" />
+              <button type="submit" class="px-3.5 py-2 rounded-xl bg-gradient-to-r from-[#6366F1] to-[#8B5CF6] text-white text-xs font-bold cursor-pointer shrink-0">Entrenar</button>
+            </div>
+            <div id="d2-learned-rules" class="space-y-1.5 pt-1"></div>
+          </form>
+        </div>
+      </div>
+    </div>
+
+    <!-- =======================================================
+         PANEL DEMO 3: GOOGLE MAPS ANTES VS. DESPUÉS + QR RESEÑAS
+    ======================================================== -->
+    <div id="demo-panel-maps" class="demo-panel hidden surface rounded-3xl p-4 sm:p-7">
+      <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-5 border-b border-[var(--border-subtle)] mb-6">
+        <div>
+          <span class="text-[11px] font-extrabold uppercase tracking-wider text-[#10B981]">Demo 3 · Posicionamiento Local</span>
+          <h3 class="font-display text-xl sm:text-2xl font-extrabold text-main">Google Maps: Antes vs. Después + QR de Reseñas</h3>
+        </div>
+        <div class="inline-flex p-1.5 rounded-2xl surface-2 self-start">
+          <button id="d3-btn-before" type="button" class="px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-rose-600 text-white cursor-pointer transition-all">ANTES (Abandonada)</button>
+          <button id="d3-btn-after" type="button" class="px-4 py-2 rounded-xl text-xs sm:text-sm font-bold text-sub cursor-pointer transition-all">DESPUÉS (Ficha Pro)</button>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+        <!-- Comparador Ficha Google Maps -->
+        <div class="lg:col-span-7 space-y-4">
+          <!-- Vista ANTES -->
+          <div id="d3-view-before" class="surface-2 rounded-3xl p-5 border-2 border-rose-500/30">
+            <div class="flex items-center justify-between mb-3">
+              <span class="px-2.5 py-1 rounded-full bg-rose-500/15 text-rose-500 text-xs font-extrabold">Ficha sin optimizar</span>
+              <span class="text-xs font-bold text-rose-500">Perdiendo clientes diarios</span>
+            </div>
+            <h4 class="font-display text-lg font-bold text-main">panaderia y rotiseria centro</h4>
+            <div class="flex items-center gap-1.5 text-sm mt-1">
+              <span class="font-bold text-main">3.6</span>
+              <span class="text-amber-400">★★★☆☆</span>
+              <span class="text-xs text-mute">(14 reseñas)</span>
+            </div>
+            <ul class="mt-4 space-y-2 text-xs sm:text-sm text-sub">
+              <li class="flex items-center gap-2 text-rose-500 font-semibold">✕ Dirección sin altura exacta (clientes no te encuentran)</li>
+              <li class="flex items-center gap-2 text-rose-500 font-semibold">✕ Link roto / sin botón de menú digital</li>
+              <li class="flex items-center gap-2 text-rose-500 font-semibold">✕ Horarios desactualizados ("Cerrado" en hora pico)</li>
+            </ul>
+            <div class="grid grid-cols-3 gap-2 mt-5">
+              <div class="surface rounded-xl p-3 text-center">
+                <span class="block font-display font-extrabold text-base text-rose-500">120</span>
+                <span class="text-[10px] text-mute">Vistas / mes</span>
+              </div>
+              <div class="surface rounded-xl p-3 text-center">
+                <span class="block font-display font-extrabold text-base text-rose-500">8</span>
+                <span class="text-[10px] text-mute">Clics WhatsApp</span>
+              </div>
+              <div class="surface rounded-xl p-3 text-center">
+                <span class="block font-display font-extrabold text-base text-rose-500">Pos. #14</span>
+                <span class="text-[10px] text-mute">En Google Maps</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Vista DESPUÉS -->
+          <div id="d3-view-after" class="hidden surface-2 rounded-3xl p-5 border-2 border-[#10B981]/50">
+            <div class="flex items-center justify-between mb-3">
+              <span class="px-2.5 py-1 rounded-full bg-emerald-500/15 text-[#10B981] text-xs font-extrabold">Ficha Pro Verificada ✓</span>
+              <span class="text-xs font-bold text-[#10B981]">+320% más consultas</span>
+            </div>
+            <h4 class="font-display text-lg font-extrabold text-main">La Masa Madre — Panadería, Miga &amp; Catering</h4>
+            <div class="flex items-center gap-1.5 text-sm mt-1">
+              <span class="font-bold text-main">4.8</span>
+              <span class="text-amber-400">★★★★★</span>
+              <span class="text-xs text-sub font-semibold">(192 reseñas verificadas)</span>
+            </div>
+            <ul class="mt-4 space-y-2 text-xs sm:text-sm text-sub">
+              <li class="flex items-center gap-2 text-[#10B981] font-semibold">✓ Dirección exacta verificada y horarios reales 100% al día</li>
+              <li class="flex items-center gap-2 text-[#10B981] font-semibold">✓ Botón directo al Catálogo Digital con pedido a WhatsApp</li>
+              <li class="flex items-center gap-2 text-[#10B981] font-semibold">✓ Palabras clave locales (Quilmes / Berazategui / Catering)</li>
+            </ul>
+            <div class="grid grid-cols-3 gap-2 mt-5">
+              <div class="surface rounded-xl p-3 text-center">
+                <span class="block font-display font-extrabold text-base text-[#10B981]">1.450+</span>
+                <span class="text-[10px] text-mute">Vistas / mes</span>
+              </div>
+              <div class="surface rounded-xl p-3 text-center">
+                <span class="block font-display font-extrabold text-base text-[#6366F1]">94</span>
+                <span class="text-[10px] text-mute">Clics WhatsApp</span>
+              </div>
+              <div class="surface rounded-xl p-3 text-center">
+                <span class="block font-display font-extrabold text-base text-[#06B6D4]">Top #3</span>
+                <span class="text-[10px] text-mute">En tu zona</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Simulador Cartel QR de Mostrador -->
+        <div class="lg:col-span-5 rounded-3xl bg-[#0B1120] text-white p-6 border border-indigo-500/30 text-center shadow-xl">
+          <span class="inline-block px-3 py-1 rounded-full bg-amber-400/20 text-amber-300 text-[10px] font-extrabold uppercase tracking-wider mb-3">Simulador de Mostrador</span>
+          <h4 class="font-display text-lg font-extrabold mb-1">Cartel QR de Reseñas 5★</h4>
+          <p class="text-xs text-slate-400 mb-4">Tocá el botón para simular cómo tu cliente escanea el cartel y deja 5 estrellas en 2 toques.</p>
+
+          <div class="bg-white text-slate-900 rounded-2xl p-5 max-w-xs mx-auto shadow-lg">
+            <span class="block text-[10px] font-extrabold uppercase tracking-widest text-slate-400">Tu Comercio</span>
+            <p class="font-display font-extrabold text-sm mt-0.5 mb-2">¿Te gustó nuestra atención?</p>
+            <div class="flex justify-center gap-1 text-2xl text-amber-400 mb-3">★★★★★</div>
+
+            <div id="d3-qr-step1">
+              <div class="w-24 h-24 mx-auto rounded-xl bg-slate-100 border-2 border-slate-900 flex items-center justify-center mb-3">
+                <svg width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="#0F172A" stroke-width="1.8" aria-hidden="true">
+                  <rect x="3" y="3" width="7" height="7"></rect>
+                  <rect x="14" y="3" width="7" height="7"></rect>
+                  <rect x="3" y="14" width="7" height="7"></rect>
+                  <path d="M14 14h3v3h-3zM18 18h3v3h-3zM18 14h3M14 21h3"></path>
+                </svg>
+              </div>
+              <button id="d3-sim-scan" type="button" class="w-full py-2.5 rounded-xl bg-[#6366F1] hover:bg-indigo-600 text-white text-xs font-bold cursor-pointer">
+                Simular Escaneo QR
+              </button>
+            </div>
+
+            <div id="d3-qr-step2" class="hidden space-y-2.5">
+              <p class="text-xs font-bold text-emerald-700 bg-emerald-50 rounded-lg p-2">¡Escaneado! Elegí tu calificación:</p>
+              <button id="d3-sim-submit" type="button" class="w-full py-2.5 rounded-xl bg-[#10B981] hover:bg-emerald-600 text-white text-xs font-bold cursor-pointer">
+                Publicar 5★ en Google
+              </button>
+            </div>
+
+            <div id="d3-qr-step3" class="hidden space-y-2">
+              <div class="text-2xl">🎉</div>
+              <p class="text-xs font-extrabold text-emerald-700">¡Reseña 5★ publicada en 2 toques!</p>
+              <button id="d3-sim-reset" type="button" class="text-[11px] font-bold text-[#6366F1] underline cursor-pointer">Probar de nuevo</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- =======================================================
+         PANEL DEMO 4: WEB FUTURISTA & PANEL AUTOADMINISTRABLE (AURA)
+    ======================================================== -->
+    <div id="demo-panel-web" class="demo-panel hidden surface rounded-3xl p-4 sm:p-6">
+      <!-- Barra de herramientas superior -->
+      <div class="pb-5 border-b border-[var(--border-subtle)] mb-5 flex flex-col xl:flex-row xl:items-center justify-between gap-3">
+        <div>
+          <span class="text-[11px] font-extrabold uppercase tracking-wider text-[#06B6D4]">Demo 4 · Flagship Web + Sistema Propio</span>
+          <h3 class="font-display text-xl sm:text-2xl font-extrabold text-main">AURA — Web Futurista &amp; Panel en Tiempo Real</h3>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-2">
+          <!-- Selector de 3 temas futuristas -->
+          <div class="inline-flex p-1 rounded-xl surface-2 gap-1">
+            <button type="button" data-aura-theme="obsidiana" class="aura-theme-btn px-2.5 py-1.5 rounded-lg text-[11px] font-bold bg-[#6366F1] text-white cursor-pointer">Cyber Obsidiana</button>
+            <button type="button" data-aura-theme="esmeralda" class="aura-theme-btn px-2.5 py-1.5 rounded-lg text-[11px] font-bold text-sub cursor-pointer">Aurora Esmeralda</button>
+            <button type="button" data-aura-theme="sunset" class="aura-theme-btn px-2.5 py-1.5 rounded-lg text-[11px] font-bold text-sub cursor-pointer">Sunset Neón</button>
+          </div>
+
+          <!-- Selector de vista -->
+          <div class="inline-flex p-1 rounded-xl surface-2 gap-1">
+            <button type="button" data-d4-view="split" class="d4-view-btn px-2.5 py-1.5 rounded-lg text-[11px] font-bold bg-[#0F172A] text-white cursor-pointer">Vista Dividida</button>
+            <button type="button" data-d4-view="web" class="d4-view-btn px-2.5 py-1.5 rounded-lg text-[11px] font-bold text-sub cursor-pointer">Solo Web</button>
+            <button type="button" data-d4-view="admin" class="d4-view-btn px-2.5 py-1.5 rounded-lg text-[11px] font-bold text-sub cursor-pointer">Solo Panel Dueño</button>
+          </div>
+
+          <button id="d4-btn-fullscreen" type="button" class="px-3 py-2 rounded-xl bg-[#10B981] hover:bg-emerald-600 text-white text-xs font-bold cursor-pointer">Pantalla Completa</button>
+          <button id="d4-btn-newtab" type="button" class="px-3 py-2 rounded-xl surface-2 text-main hover:border-[#6366F1] text-xs font-bold cursor-pointer">Abrir en Pestaña Nueva ↗</button>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+        <!-- Lado Izquierdo: Web Futurista AURA -->
+        <div id="d4-col-web" class="lg:col-span-7">
+          <div id="d4-web-shell" class="rounded-3xl border border-slate-700/80 overflow-hidden shadow-2xl bg-[#070B14]">
+            <div class="bg-[#0F172A] px-4 py-2 flex items-center justify-between border-b border-white/10 text-[11px] text-slate-400">
+              <div class="flex items-center gap-1.5">
+                <span class="w-2.5 h-2.5 rounded-full bg-rose-500"></span>
+                <span class="w-2.5 h-2.5 rounded-full bg-amber-400"></span>
+                <span class="w-2.5 h-2.5 rounded-full bg-emerald-400"></span>
+                <span class="ml-2 font-mono">https://auracraft.com.ar</span>
+              </div>
+              <span class="text-emerald-400 font-bold">● Sincronizado</span>
+            </div>
+            <div id="d4-web-viewport" class="max-h-[620px] overflow-y-auto no-scrollbar"></div>
+          </div>
+        </div>
+
+        <!-- Lado Derecho: Panel del Dueño (2 Sub-pestañas) -->
+        <div id="d4-col-admin" class="lg:col-span-5 surface-2 rounded-3xl p-4 sm:p-5">
+          <!-- Sub-pestañas -->
+          <div class="grid grid-cols-2 gap-2 mb-4">
+            <button id="d4-subtab-edit" type="button" class="py-2.5 px-3 rounded-xl text-xs font-extrabold bg-[#6366F1] text-white cursor-pointer">1. Editar Web y Precios</button>
+            <button id="d4-subtab-orders" type="button" class="py-2.5 px-3 rounded-xl text-xs font-extrabold surface text-main cursor-pointer flex items-center justify-center gap-1.5">
+              <span>2. Pedidos Entrantes</span>
+              <span id="d4-orders-badge" class="px-1.5 py-0.5 rounded-full bg-[#10B981] text-white text-[10px]">2</span>
+            </button>
+          </div>
+
+          <!-- Sub-panel 1: Editar Web y Precios -->
+          <div id="d4-subpanel-edit" class="space-y-4">
+            <div class="space-y-2.5">
+              <div>
+                <label for="d4-input-brand" class="block text-[11px] font-bold text-sub mb-1">Nombre del Negocio</label>
+                <input id="d4-input-brand" type="text" value="AURA — Craft Coffee & Bakery" class="w-full px-3 py-2 rounded-xl themed-input text-xs font-bold" />
+              </div>
+              <div>
+                <label for="d4-input-promo" class="block text-[11px] font-bold text-sub mb-1">Banner de Promo Dinámico</label>
+                <input id="d4-input-promo" type="text" value="⚡ 15% OFF retirando en el local · Pedí sin filas" class="w-full px-3 py-2 rounded-xl themed-input text-xs" />
+              </div>
+            </div>
+
+            <div class="pt-3 border-t border-[var(--border-subtle)]">
+              <div class="flex items-center justify-between mb-2.5">
+                <span class="text-xs font-extrabold text-main">Productos (editá en vivo)</span>
+                <button id="d4-add-product" type="button" class="px-2.5 py-1.5 rounded-lg bg-[#10B981] hover:bg-emerald-600 text-white text-[11px] font-bold cursor-pointer">+ Nuevo Producto</button>
+              </div>
+              <div id="d4-admin-products" class="space-y-2.5 max-h-[340px] overflow-y-auto pr-1"></div>
+            </div>
+          </div>
+
+          <!-- Sub-panel 2: Pedidos Entrantes -->
+          <div id="d4-subpanel-orders" class="hidden space-y-4">
+            <div class="grid grid-cols-2 gap-2.5">
+              <div class="surface rounded-2xl p-3 text-center">
+                <span class="block text-[10px] font-bold uppercase text-mute">Pedidos Hoy</span>
+                <span id="d4-stat-count" class="font-display text-xl font-extrabold text-main">2</span>
+              </div>
+              <div class="surface rounded-2xl p-3 text-center">
+                <span class="block text-[10px] font-bold uppercase text-mute">Facturación Día</span>
+                <span id="d4-stat-rev" class="font-display text-xl font-extrabold text-[#10B981]">$28.300</span>
+              </div>
+            </div>
+            <p class="text-[11px] text-mute">Tocá el estado de cualquier pedido para pasarlo de <strong>Nuevo → En preparación → Listo</strong>:</p>
+            <div id="d4-orders-list" class="space-y-2.5 max-h-[340px] overflow-y-auto pr-1"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       SERVICIOS Y PRECIOS (4 PAQUETES)
+  ========================================================== -->
+  <section id="servicios" class="max-w-6xl mx-auto px-4 sm:px-6 py-14 sm:py-20">
+    <div class="max-w-2xl mb-10">
+      <span class="text-xs font-extrabold uppercase tracking-wider text-[#10B981]">Inversión Transparente</span>
+      <h2 class="font-display text-2xl sm:text-4xl font-extrabold text-main tracking-tight mt-1">Servicios y Precios (Pago Único)</h2>
+      <p class="text-sm sm:text-base text-sub mt-2">Sin abonos escondidos ni comisiones por venta. Elegí el paquete ideal para tu local.</p>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+      <!-- Pack 1 -->
+      <article class="surface card-hover rounded-3xl p-6 sm:p-7 flex flex-col justify-between">
+        <div>
+          <span class="inline-block px-3 py-1 rounded-full surface-2 text-xs font-bold text-sub mb-3">Pack 1 · Pago único</span>
+          <h3 class="font-display text-xl font-extrabold text-main">Google Maps Pro</h3>
+          <div class="mt-2 mb-4 flex items-baseline gap-2">
+            <span class="font-display text-3xl font-extrabold text-main">$50.000</span>
+            <span class="text-xs font-semibold text-mute">ARS · pago único</span>
+          </div>
+          <ul class="space-y-2.5 text-sm text-sub mb-6">
+            <li>✓ Ficha verificada: dirección exacta, horarios y categorías.</li>
+            <li>✓ Palabras clave locales (Quilmes / Berazategui) + fotos ordenadas.</li>
+            <li>✓ <strong>Cartel QR de mostrador</strong> listo para sumar reseñas 5★.</li>
+          </ul>
+        </div>
+        <a href="https://wa.me/5491171659714?text=Hola%20Leandro%2C%20quiero%20consultar%20por%20el%20Pack%201%20(Google%20Maps%20Pro%20%E2%80%94%20%2450.000)." target="_blank" rel="noopener noreferrer" class="w-full py-3.5 px-4 rounded-xl bg-[#0F172A] hover:bg-[#6366F1] text-white font-bold text-sm text-center transition-colors">
+          Consultar Pack 1 por WhatsApp
+        </a>
+      </article>
+
+      <!-- Pack 2 (MÁS ELEGIDO) -->
+      <article class="surface card-hover rounded-3xl p-6 sm:p-7 flex flex-col justify-between relative border-2 border-[#6366F1]">
+        <div class="absolute -top-3.5 left-6 px-3.5 py-1 rounded-full bg-gradient-to-r from-[#6366F1] to-[#8B5CF6] text-white text-xs font-extrabold uppercase tracking-wide shadow-md">
+          ★ MÁS ELEGIDO
+        </div>
+        <div>
+          <span class="inline-block px-3 py-1 rounded-full bg-indigo-500/15 text-[#6366F1] text-xs font-bold mb-3 mt-1">Pack 2 · Pago único</span>
+          <h3 class="font-display text-xl font-extrabold text-main">Catálogo Digital a WhatsApp</h3>
+          <div class="mt-2 mb-4 flex items-baseline gap-2">
+            <span class="font-display text-3xl font-extrabold text-main">$120.000</span>
+            <span class="text-xs font-semibold text-mute">ARS · pago único</span>
+          </div>
+          <ul class="space-y-2.5 text-sm text-sub mb-6">
+            <li>✓ <strong class="text-main">Incluye Google Maps Pro + Cartel QR de reseñas.</strong></li>
+            <li>✓ Catálogo mobile-first con tu marca, categorías y carrito inteligente.</li>
+            <li>✓ El pedido llega armado y sumado a tu WhatsApp (0% comisiones).</li>
+            <li>✓ QR listo para mostrador y link directo para Instagram.</li>
+          </ul>
+        </div>
+        <a href="https://wa.me/5491171659714?text=Hola%20Leandro%2C%20me%20interesa%20el%20Pack%202%20(Cat%C3%A1logo%20Digital%20a%20WhatsApp%20%E2%80%94%20%24120.000)." target="_blank" rel="noopener noreferrer" class="w-full py-3.5 px-4 rounded-xl bg-gradient-to-r from-[#6366F1] to-[#8B5CF6] hover:opacity-95 text-white font-bold text-sm text-center shadow-md shadow-indigo-500/25 transition-all">
+          Quiero el Pack 2 para mi local
+        </a>
+      </article>
+
+      <!-- Pack 3 -->
+      <article class="surface card-hover rounded-3xl p-6 sm:p-7 flex flex-col justify-between">
+        <div>
+          <span class="inline-block px-3 py-1 rounded-full bg-cyan-500/15 text-[#06B6D4] text-xs font-bold mb-3">Pack 3 · IA 24/7</span>
+          <h3 class="font-display text-xl font-extrabold text-main">Agente IA &amp; Automatización WhatsApp</h3>
+          <div class="mt-2 mb-4 flex items-baseline gap-2">
+            <span class="font-display text-3xl font-extrabold text-main">$160.000</span>
+            <span class="text-xs font-semibold text-mute">ARS · armado</span>
+          </div>
+          <ul class="space-y-2.5 text-sm text-sub mb-6">
+            <li>✓ Agente conversacional que responde libremente las 24 horas.</li>
+            <li>✓ Entrenado con tus precios, horarios, envíos y promos del día.</li>
+            <li>✓ Cotiza pedidos/turnos y deriva a un humano cuando hace falta.</li>
+          </ul>
+        </div>
+        <a href="https://wa.me/5491171659714?text=Hola%20Leandro%2C%20quiero%20consultar%20por%20el%20Pack%203%20(Agente%20IA%20%26%20Automatizaci%C3%B3n%20WhatsApp%20%E2%80%94%20%24160.000)." target="_blank" rel="noopener noreferrer" class="w-full py-3.5 px-4 rounded-xl bg-[#0F172A] hover:bg-[#06B6D4] text-white font-bold text-sm text-center transition-colors">
+          Consultar por Agente IA
+        </a>
+      </article>
+
+      <!-- Pack 4 -->
+      <article class="surface card-hover rounded-3xl p-6 sm:p-7 flex flex-col justify-between">
+        <div>
+          <span class="inline-block px-3 py-1 rounded-full bg-emerald-500/15 text-[#10B981] text-xs font-bold mb-3">Pack 4 · A Medida</span>
+          <h3 class="font-display text-xl font-extrabold text-main">Web Futurista &amp; Sistema a Medida</h3>
+          <div class="mt-2 mb-4 flex items-baseline gap-2">
+            <span class="text-xs font-semibold text-mute">Desde</span>
+            <span class="font-display text-3xl font-extrabold text-main">$250.000</span>
+            <span class="text-xs font-semibold text-mute">ARS</span>
+          </div>
+          <ul class="space-y-2.5 text-sm text-sub mb-6">
+            <li>✓ Sitio web moderno con diseño exclusivo y dominio propio (.com.ar).</li>
+            <li>✓ Panel autoadministrable para editar precios, stock y promos al instante.</li>
+            <li>✓ Tablero de pedidos entrantes, base de datos y seguridad profesional.</li>
+          </ul>
+        </div>
+        <a href="https://wa.me/5491171659714?text=Hola%20Leandro%2C%20quiero%20pedir%20presupuesto%20para%20el%20Pack%204%20(Web%20Futurista%20%26%20Sistema%20a%20Medida)." target="_blank" rel="noopener noreferrer" class="w-full py-3.5 px-4 rounded-xl bg-[#0F172A] hover:bg-[#10B981] text-white font-bold text-sm text-center transition-colors">
+          Pedir Presupuesto a Medida
+        </a>
+      </article>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       SOBRE MÍ Y CÓMO TRABAJO
+  ========================================================== -->
+  <section id="como-trabajo" class="max-w-6xl mx-auto px-4 sm:px-6 py-12 sm:py-16">
+    <div class="surface rounded-3xl p-6 sm:p-8 mb-6 flex flex-col md:flex-row gap-6 items-start">
+      <div class="w-16 h-16 sm:w-20 sm:h-20 rounded-2xl bg-gradient-to-br from-[#6366F1] via-[#8B5CF6] to-[#06B6D4] text-white font-display font-extrabold text-2xl flex items-center justify-center shrink-0 shadow-lg">
+        LB
+      </div>
+      <div>
+        <span class="text-xs font-extrabold uppercase tracking-wider text-[#10B981]">Trato directo sin intermediarios</span>
+        <h2 class="font-display text-2xl sm:text-3xl font-extrabold text-main mt-1">Leandro Benjamin</h2>
+        <p class="text-sm font-semibold text-mute mb-3">Estudiante de Informática (UNLP) · Vecino de Zona Sur (Berazategui / Quilmes)</p>
+        <p class="text-sm sm:text-base text-sub leading-relaxed">
+          Ayudo a comercios de barrio a modernizarse con herramientas reales que traen pedidos y ahorran horas de atención. Hablás directo conmigo, cara a cara en tu local o por WhatsApp, sin agencias caras ni vueltas.
+        </p>
+      </div>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+      <div class="surface rounded-2xl p-6">
+        <span class="inline-flex w-9 h-9 rounded-xl bg-[#6366F1] text-white font-display font-extrabold text-sm items-center justify-center mb-3">1</span>
+        <h3 class="font-display text-lg font-bold text-main mb-1">Charla y seña del 50%</h3>
+        <p class="text-sm text-sub">Definimos tu paquete, me pasás tus precios/fotos y reservamos fecha con el 50% de seña.</p>
+      </div>
+      <div class="surface rounded-2xl p-6">
+        <span class="inline-flex w-9 h-9 rounded-xl bg-[#8B5CF6] text-white font-display font-extrabold text-sm items-center justify-center mb-3">2</span>
+        <h3 class="font-display text-lg font-bold text-main mb-1">Armado rápido</h3>
+        <p class="text-sm text-sub">Desarrollo tu catálogo, ficha de Maps o Agente IA en 48 a 72 hs y te muestro avances en tu celular.</p>
+      </div>
+      <div class="surface rounded-2xl p-6">
+        <span class="inline-flex w-9 h-9 rounded-xl bg-[#10B981] text-white font-display font-extrabold text-sm items-center justify-center mb-3">3</span>
+        <h3 class="font-display text-lg font-bold text-main mb-1">Entrega y 50% restante</h3>
+        <p class="text-sm text-sub">Lo dejamos funcionando, te explico todo en 5 minutos y recién ahí abonás el 50% final.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       PREGUNTAS FRECUENTES (ACORDEÓN)
+  ========================================================== -->
+  <section id="preguntas" class="max-w-4xl mx-auto px-4 sm:px-6 py-12 sm:py-16">
+    <div class="text-center mb-8">
+      <span class="text-xs font-extrabold uppercase tracking-wider text-[#6366F1]">Dudas Frecuentes</span>
+      <h2 class="font-display text-2xl sm:text-3xl font-extrabold text-main mt-1">Preguntas Frecuentes</h2>
+    </div>
+
+    <div class="space-y-3" id="faq-list">
+      <div class="surface rounded-2xl overflow-hidden">
+        <button type="button" class="faq-btn w-full px-5 py-4 text-left flex items-center justify-between gap-4 font-bold text-sm sm:text-base text-main cursor-pointer">
+          <span>¿Tengo que pagar un abono mensual obligatorio?</span>
+          <span class="faq-arrow text-mute transition-transform duration-200">▼</span>
+        </button>
+        <div class="faq-body hidden px-5 pb-4 text-sm text-sub leading-relaxed">
+          No. Los paquetes de Google Maps y Catálogo Digital a WhatsApp son de <strong>pago único</strong>, sin comisiones por venta ni servidores pagos obligatorios.
+        </div>
+      </div>
+
+      <div class="surface rounded-2xl overflow-hidden">
+        <button type="button" class="faq-btn w-full px-5 py-4 text-left flex items-center justify-between gap-4 font-bold text-sm sm:text-base text-main cursor-pointer">
+          <span>¿Cómo actualizo precios si hay cambios?</span>
+          <span class="faq-arrow text-mute transition-transform duration-200">▼</span>
+        </button>
+        <div class="faq-body hidden px-5 pb-4 text-sm text-sub leading-relaxed">
+          Podés editarlos vos mismo desde tu celular en segundos si elegís el panel autoadministrable, o me pasás la lista nueva cuando necesites y lo actualizamos de forma puntual.
+        </div>
+      </div>
+
+      <div class="surface rounded-2xl overflow-hidden">
+        <button type="button" class="faq-btn w-full px-5 py-4 text-left flex items-center justify-between gap-4 font-bold text-sm sm:text-base text-main cursor-pointer">
+          <span>¿Qué medios de pago aceptás?</span>
+          <span class="faq-arrow text-mute transition-transform duration-200">▼</span>
+        </button>
+        <div class="faq-body hidden px-5 pb-4 text-sm text-sub leading-relaxed">
+          Transferencia bancaria, Mercado Pago / billeteras virtuales sin recargo o efectivo en visitas presenciales en Quilmes y Berazategui (50% de seña y 50% al entregar).
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       FOOTER
+  ========================================================== -->
+  <footer class="border-t border-[var(--border-subtle)] surface mt-10">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs sm:text-sm text-sub">
+      <div>
+        <strong class="font-display text-main">LB. Digital</strong> · Leandro Benjamin · Quilmes &amp; Berazategui
+      </div>
+      <div class="flex items-center gap-4">
+        <a href="https://wa.me/5491171659714" target="_blank" rel="noopener noreferrer" class="font-bold text-[#10B981] hover:underline">WhatsApp: 11 7165-9714</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- =========================================================
+       BOTÓN FLOTANTE DE WHATSAPP (SVG BLANCO PURO SOBRE #25D366)
+  ========================================================== -->
+  <a
+    href="https://wa.me/5491171659714?text=Hola%20Leandro%2C%20te%20escribo%20desde%20LB.%20Digital."
+    target="_blank"
+    rel="noopener noreferrer"
+    aria-label="Contactar por WhatsApp al 11 7165-9714"
+    class="fixed bottom-5 right-5 z-40 w-14 h-14 rounded-full bg-[#25D366] hover:bg-[#1EBE5D] shadow-xl shadow-emerald-600/35 flex items-center justify-center transition-transform hover:scale-110"
+  >
+    <svg width="30" height="30" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <path fill="#FFFFFF" d="M16.004 3.2C8.944 3.2 3.2 8.94 3.2 16c0 2.256.59 4.458 1.71 6.396L3.1 28.9l6.678-1.75A12.74 12.74 0 0 0 16.004 28.8C23.06 28.8 28.8 23.06 28.8 16S23.06 3.2 16.004 3.2Zm0 23.43c-1.996 0-3.946-.536-5.646-1.55l-.405-.24-3.963 1.038 1.058-3.864-.263-.42A10.57 10.57 0 0 1 5.37 16c0-5.864 4.77-10.634 10.634-10.634 5.862 0 10.63 4.77 10.63 10.634 0 5.862-4.768 10.63-10.63 10.63Zm5.83-7.958c-.32-.16-1.89-.933-2.183-1.04-.292-.106-.505-.16-.718.16-.213.32-.825 1.04-1.012 1.253-.186.213-.373.24-.692.08-.32-.16-1.35-.498-2.572-1.588-.951-.848-1.594-1.896-1.78-2.216-.187-.32-.02-.493.14-.652.144-.143.32-.373.48-.56.16-.186.213-.32.32-.533.106-.213.053-.4-.027-.56-.08-.16-.718-1.732-.984-2.37-.26-.623-.523-.54-.718-.55l-.612-.01c-.213 0-.56.08-.852.4-.293.32-1.118 1.093-1.118 2.666 0 1.573 1.145 3.093 1.305 3.306.16.213 2.253 3.44 5.458 4.823.763.33 1.358.526 1.822.673.765.243 1.462.208 2.012.126.614-.092 1.89-.773 2.156-1.52.266-.746.266-1.386.186-1.52-.08-.133-.292-.213-.612-.373Z"/>
+    </svg>
+  </a>
+
+  <!-- =========================================================
+       MODAL PANTALLA COMPLETA DEMO 4
+  ========================================================== -->
+  <div id="d4-fs-modal" class="hidden fixed inset-0 z-50 bg-[#070B14] flex flex-col">
+    <div class="bg-[#0F172A] border-b border-white/10 px-4 py-2.5 flex items-center justify-between shrink-0">
+      <button id="d4-fs-close" type="button" class="px-3 py-1.5 rounded-xl bg-white/10 hover:bg-white/20 text-white text-xs font-bold cursor-pointer">← Volver a LB. Digital</button>
+      <span class="text-xs text-slate-400 hidden sm:inline">Vista Pantalla Completa · Demo Web Futurista</span>
+      <button id="d4-fs-newtab" type="button" class="px-3 py-1.5 rounded-xl bg-[#10B981] text-white text-xs font-bold cursor-pointer">Abrir en Pestaña Nueva ↗</button>
+    </div>
+    <div id="d4-fs-viewport" class="flex-1 overflow-y-auto"></div>
+  </div>
+
+  <!-- Toast -->
+  <div id="toast" class="hidden fixed top-20 left-1/2 -translate-x-1/2 z-50 bg-[#0F172A] text-white border border-indigo-500/40 text-xs sm:text-sm font-bold px-4 py-2.5 rounded-xl shadow-2xl"></div>
+
+  <!-- =========================================================
+       JAVASCRIPT 100% VERIFICADO Y AUTOCONTENIDO
+  ========================================================== -->
+  <script>
+    (function () {
+      'use strict';
+
+      const WA_NUMBER = '5491171659714';
+
+      function formatARS(n) {
+        return '$' + Number(n || 0).toLocaleString('es-AR');
+      }
+
+      let toastTimer = null;
+      function showToast(msg) {
+        const el = document.getElementById('toast');
+        if (!el) return;
+        el.textContent = msg;
+        el.classList.remove('hidden');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(function () {
+          el.classList.add('hidden');
+        }, 2500);
+      }
+
+      function copyText(text, msg) {
+        try {
+          const ta = document.createElement('textarea');
+          ta.value = text;
+          ta.setAttribute('readonly', '');
+          ta.style.position = 'fixed';
+          ta.style.left = '-9999px';
+          document.body.appendChild(ta);
+          ta.select();
+          document.execCommand('copy');
+          document.body.removeChild(ta);
+          showToast(msg || 'Copiado');
+        } catch (e) {
+          showToast('No se pudo copiar');
+        }
+      }
+
+      // =======================================================
+      // 1. MODO OSCURO / MODO CLARO (PERSISTENTE EN LOCALSTORAGE)
+      // =======================================================
+      function applyTheme(theme) {
+        document.documentElement.setAttribute('data-theme', theme);
+        const moon = document.getElementById('icon-moon');
+        const sun = document.getElementById('icon-sun');
+        if (moon && sun) {
+          if (theme === 'dark') {
+            moon.classList.add('hidden');
+            sun.classList.remove('hidden');
+          } else {
+            moon.classList.remove('hidden');
+            sun.classList.add('hidden');
+          }
+        }
+        try { localStorage.setItem('lb_digital_theme', theme); } catch (e) {}
+      }
+
+      function initTheme() {
+        let saved = 'light';
+        try {
+          saved = localStorage.getItem('lb_digital_theme') || (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+        } catch (e) {}
+        applyTheme(saved);
+
+        const btn = document.getElementById('theme-toggle-btn');
+        if (btn) {
+          btn.addEventListener('click', function () {
+            const current = document.documentElement.getAttribute('data-theme') || 'light';
+            applyTheme(current === 'dark' ? 'light' : 'dark');
+          });
+        }
+      }
+
+      // =======================================================
+      // 2. NAVEGACIÓN ENTRE LAS 4 DEMOS
+      // =======================================================
+      function selectDemoTab(tabKey) {
+        document.querySelectorAll('.demo-panel').forEach(function (panel) {
+          panel.classList.add('hidden');
+        });
+        const activePanel = document.getElementById('demo-panel-' + tabKey);
+        if (activePanel) activePanel.classList.remove('hidden');
+
+        document.querySelectorAll('.demo-tab-btn').forEach(function (btn) {
+          const isTarget = btn.getAttribute('data-demo-tab') === tabKey;
+          if (isTarget) {
+            btn.className = 'demo-tab-btn text-left p-4 rounded-2xl border-2 transition-all cursor-pointer bg-gradient-to-br from-[#6366F1] to-[#8B5CF6] border-transparent text-white shadow-lg shadow-indigo-500/25';
+          } else {
+            btn.className = 'demo-tab-btn text-left p-4 rounded-2xl border-2 transition-all cursor-pointer surface text-main hover:border-[#6366F1]';
+          }
+        });
+      }
+
+      // =======================================================
+      // 3. DEMO 1: CATÁLOGO DIGITAL A WHATSAPP
+      // =======================================================
+      const RUBROS = {
+        panaderia: {
+          name: 'Panadería & Miga',
+          categories: ['Todos', 'Miga', 'Facturas', 'Catering'],
+          products: [
+            { id: 101, cat: 'Miga', name: 'Docena Triples Jamón y Queso', price: 18500, icon: '🥪', grad: 'from-amber-500 to-orange-600' },
+            { id: 102, cat: 'Miga', name: 'Docena Especiales Surtidos', price: 22500, icon: '🥖', grad: 'from-yellow-500 to-amber-600' },
+            { id: 103, cat: 'Facturas', name: 'Docena Medialunas de Manteca', price: 9200, icon: '🥐', grad: 'from-orange-400 to-rose-500' },
+            { id: 104, cat: 'Catering', name: 'Combo Cumple (48 Triples)', price: 69000, icon: '🎉', grad: 'from-indigo-500 to-violet-600' }
+          ]
+        },
+        pizzeria: {
+          name: 'Pizzería & Rotisería',
+          categories: ['Todos', 'Pizzas', 'Empanadas', 'Combos'],
+          products: [
+            { id: 201, cat: 'Pizzas', name: 'Grande Muzzarella a la Piedra', price: 13500, icon: '🍕', grad: 'from-rose-500 to-orange-500' },
+            { id: 202, cat: 'Empanadas', name: 'Docena Empanadas Cortadas a Cuchillo', price: 16800, icon: '🥟', grad: 'from-amber-500 to-red-600' },
+            { id: 203, cat: 'Combos', name: 'Pollo al Spiedo + Papas Fritas', price: 19500, icon: '🍗', grad: 'from-orange-500 to-amber-600' },
+            { id: 204, cat: 'Combos', name: 'Combo Familiar (2 Pizzas + 6 Emp.)', price: 32000, icon: '🔥', grad: 'from-violet-600 to-indigo-600' }
+          ]
+        },
+        pasteleria: {
+          name: 'Pastelería a Pedido',
+          categories: ['Todos', 'Tortas', 'Boxes', 'Tartas'],
+          products: [
+            { id: 301, cat: 'Tortas', name: 'Chocotorta Clásica (12 porc.)', price: 28000, icon: '🎂', grad: 'from-pink-500 to-rose-600' },
+            { id: 302, cat: 'Tartas', name: 'Lemon Pie Artesanal', price: 21500, icon: '🍋', grad: 'from-yellow-400 to-amber-500' },
+            { id: 303, cat: 'Boxes', name: 'Box Merienda Premium x2', price: 19000, icon: '🧁', grad: 'from-fuchsia-500 to-purple-600' },
+            { id: 304, cat: 'Tortas', name: 'Cheesecake Frutos Rojos', price: 31000, icon: '🍓', grad: 'from-rose-500 to-pink-600' }
+          ]
+        }
+      };
+
+      const d1State = { rubro: 'panaderia', category: 'Todos', cart: { 101: 1 } };
+
+      function renderDemo1() {
+        const data = RUBROS[d1State.rubro];
+        document.getElementById('d1-cart-title').textContent = data.name;
+
+        // Botones de rubro
+        document.querySelectorAll('.rubro-btn').forEach(function (b) {
+          const active = b.getAttribute('data-rubro') === d1State.rubro;
+          b.className = active
+            ? 'rubro-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold bg-[#6366F1] text-white cursor-pointer transition-all'
+            : 'rubro-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold surface-2 text-sub cursor-pointer transition-all';
+        });
+
+        // Categorías
+        const catWrap = document.getElementById('d1-categories');
+        catWrap.innerHTML = data.categories.map(function (cat) {
+          const active = cat === d1State.category;
+          return '<button type="button" data-d1-cat="' + cat + '" class="d1-cat-btn shrink-0 px-3.5 py-1.5 rounded-full text-xs font-bold cursor-pointer transition-all ' +
+            (active ? 'bg-[#0F172A] text-white' : 'surface-2 text-sub') + '">' + cat + '</button>';
+        }).join('');
+
+        // Productos
+        const filtered = data.products.filter(function (p) {
+          return d1State.category === 'Todos' || p.cat === d1State.category;
+        });
+
+        const grid = document.getElementById('d1-products-grid');
+        grid.innerHTML = filtered.map(function (p) {
+          const qty = d1State.cart[p.id] || 0;
+          return (
+            '<div class="surface rounded-2xl overflow-hidden flex flex-col justify-between">' +
+              '<div class="h-24 bg-gradient-to-br ' + p.grad + ' flex items-center justify-center text-4xl relative">' +
+                '<span>' + p.icon + '</span>' +
+                '<span class="absolute top-2 left-2 px-2 py-0.5 rounded-full bg-black/30 text-white text-[10px] font-bold">' + p.cat + '</span>' +
+              '</div>' +
+              '<div class="p-3.5 flex-1 flex flex-col justify-between">' +
+                '<h5 class="font-display font-bold text-sm text-main leading-snug mb-2">' + p.name + '</h5>' +
+                '<div class="flex items-center justify-between gap-2">' +
+                  '<span class="font-display font-extrabold text-base text-main">' + formatARS(p.price) + '</span>' +
+                  (qty === 0
+                    ? '<button type="button" data-d1-add="' + p.id + '" class="px-3 py-1.5 rounded-xl bg-[#6366F1] hover:bg-indigo-600 text-white text-xs font-bold cursor-pointer">+ Agregar</button>'
+                    : '<div class="flex items-center gap-1.5 surface-2 rounded-xl p-1">' +
+                        '<button type="button" data-d1-dec="' + p.id + '" class="w-6 h-6 rounded-lg surface text-main font-bold text-xs cursor-pointer">−</button>' +
+                        '<span class="w-4 text-center text-xs font-extrabold text-main">' + qty + '</span>' +
+                        '<button type="button" data-d1-add="' + p.id + '" class="w-6 h-6 rounded-lg bg-[#10B981] text-white font-bold text-xs cursor-pointer">+</button>' +
+                      '</div>') +
+                '</div>' +
+              '</div>' +
+            '</div>'
+          );
+        }).join('');
+
+        // Carrito y mensaje WhatsApp
+        let total = 0;
+        const lines = [];
+        const itemsHtml = [];
+
+        data.products.forEach(function (p) {
+          const qty = d1State.cart[p.id] || 0;
+          if (qty > 0) {
+            const sub = qty * p.price;
+            total += sub;
+            lines.push('• ' + qty + 'x ' + p.name + ' (' + formatARS(sub) + ')');
+            itemsHtml.push(
+              '<div class="surface rounded-xl px-3 py-2 flex items-center justify-between gap-2 text-xs">' +
+                '<span class="font-semibold text-main truncate">' + qty + 'x ' + p.name + '</span>' +
+                '<span class="font-extrabold text-[#10B981] shrink-0">' + formatARS(sub) + '</span>' +
+              '</div>'
+            );
+          }
+        });
+
+        document.getElementById('d1-cart-items').innerHTML = itemsHtml.length
+          ? itemsHtml.join('')
+          : '<p class="text-xs text-mute py-2">Agregá productos para armar el pedido.</p>';
+
+        document.getElementById('d1-cart-total').textContent = formatARS(total);
+
+        const waMsg = lines.length
+          ? 'Hola ' + data.name + '! Quiero hacer este pedido:\n' + lines.join('\n') + '\n\nTotal estimado: ' + formatARS(total)
+          : 'Agregá al menos 1 producto para ver el mensaje armado.';
+        document.getElementById('d1-wa-preview').textContent = waMsg;
+      }
+
+      // =======================================================
+      // 4. DEMO 2: AGENTE IA CONVERSACIONAL (ENTRENABLE EN VIVO)
+      // =======================================================
+      const d2Rules = [];
+
+      function appendIaBubble(sender, text) {
+        const box = document.getElementById('d2-chat-messages');
+        const wrap = document.createElement('div');
+        wrap.className = sender === 'user' ? 'flex justify-end' : 'flex justify-start';
+        const bubble = document.createElement('div');
+        bubble.className = 'max-w-[85%] rounded-2xl px-3.5 py-2.5 text-xs sm:text-sm leading-relaxed shadow-sm whitespace-pre-line';
+        bubble.style.backgroundColor = sender === 'user' ? 'var(--wa-bubble-out)' : 'var(--wa-bubble-in)';
+        bubble.style.color = 'var(--wa-text)';
+        bubble.textContent = text;
+        wrap.appendChild(bubble);
+        box.appendChild(wrap);
+        box.scrollTop = box.scrollHeight;
+      }
+
+      function generateIaReply(input) {
+        const q = input.toLowerCase();
+
+        // 1. Verificar reglas aprendidas en vivo
+        for (let i = d2Rules.length - 1; i >= 0; i--) {
+          const rule = d2Rules[i];
+          const rLow = rule.toLowerCase();
+          const words = rLow.split(/\s+/).filter(function (w) { return w.length > 3; });
+          const matched = words.some(function (w) { return q.indexOf(w) !== -1; }) ||
+            ((q.indexOf('promo') !== -1 || q.indexOf('descuento') !== -1 || q.indexOf('efectivo') !== -1) &&
+             (rLow.indexOf('promo') !== -1 || rLow.indexOf('off') !== -1 || rLow.indexOf('descuento') !== -1 || rLow.indexOf('efectivo') !== -1)) ||
+            (q.indexOf('tacc') !== -1 && rLow.indexOf('tacc') !== -1);
+          if (matched) {
+            return '¡Sí! Según lo que me enseñaste recién: "' + rule + '". ¿Querés que te arme el pedido aplicando eso ahora?';
+          }
+        }
+
+        // 2. Cálculo de cantidades / precios
+        const numMatch = q.match(/(\d+)\s*(docena|doc|pizza|combo|torta)/);
+        if (numMatch) {
+          const qty = parseInt(numMatch[1], 10);
+          const unit = q.indexOf('especial') !== -1 ? 22500 : 18500;
+          const total = qty * unit;
+          return '¡Perfecto! ' + qty + ' docena(s) te salen ' + formatARS(total) + ' en total.\n¿Lo querés para retirar en el local o con envío a domicilio?';
+        }
+
+        if (q.indexOf('envio') !== -1 || q.indexOf('envío') !== -1 || q.indexOf('horario') !== -1 || q.indexOf('quilmes') !== -1 || q.indexOf('berazategui') !== -1) {
+          return 'Atendemos de Lunes a Sábados de 09:00 a 20:00 hs. Hacemos envíos en Quilmes y Berazategui ($1.800, o gratis superando $35.000). ¿Para qué zona sería?';
+        }
+
+        if (q.indexOf('turno') !== -1 || q.indexOf('reservar') !== -1) {
+          return '¡Genial! Tengo disponibilidad mañana a las 17:00 hs. Pasame tu nombre y te dejo el turno agendado con recordatorio automático por WhatsApp.';
+        }
+
+        if (q.indexOf('promo') !== -1 || q.indexOf('efectivo') !== -1 || q.indexOf('tacc') !== -1) {
+          return 'Por ahora tengo cargada la carta base (triples desde $18.500/doc). ¡Probá enseñarme una promo o regla nueva en el panel "Cerebro de la IA" a la derecha y volveme a preguntar!';
+        }
+
+        return 'Entendí tu consulta sobre "' + input + '". Como soy un Agente IA entrenado con tu negocio (no un menú rígido de botones), respondo en lenguaje natural, cotizo pedidos y derivo a un humano si hace falta. ¿Querés probar enseñarme una regla nueva a la derecha?';
+      }
+
+      function sendIaQuery(text) {
+        const clean = (text || '').trim();
+        if (!clean) return;
+        appendIaBubble('user', clean);
+
+        const status = document.getElementById('d2-ia-status');
+        if (status) status.textContent = 'escribiendo...';
+
+        setTimeout(function () {
+          appendIaBubble('bot', generateIaReply(clean));
+          if (status) status.textContent = 'en línea · aprende de tu negocio';
+        }, 450);
+      }
+
+      function renderIaRules() {
+        const wrap = document.getElementById('d2-learned-rules');
+        wrap.innerHTML = d2Rules.map(function (r) {
+          return '<div class="px-3 py-1.5 rounded-lg bg-emerald-500/20 border border-emerald-400/30 text-emerald-200 text-[11px] font-semibold">✓ Aprendido: ' + r + '</div>';
+        }).join('');
+      }
+
+      function resetIaChat() {
+        document.getElementById('d2-chat-messages').innerHTML = '';
+        appendIaBubble('bot', '¡Hola! Soy el Agente IA 24/7. Preguntame precios, envíos, cantidades o turnos con tus propias palabras, o enseñame una promo nueva en el panel de la derecha.');
+      }
+
+      // =======================================================
+      // 5. DEMO 4: WEB FUTURISTA AURA + PANEL DUEÑO EN TIEMPO REAL
+      // =======================================================
+      const AURA_THEMES = {
+        obsidiana: {
+          bg: '#070B14',
+          accent: '#6366F1',
+          accent2: '#8B5CF6',
+          badge: 'rgba(99,102,241,0.2)',
+          badgeText: '#A5B4FC',
+          grad: 'linear-gradient(135deg, #6366F1, #8B5CF6, #06B6D4)'
+        },
+        esmeralda: {
+          bg: '#041210',
+          accent: '#10B981',
+          accent2: '#06B6D4',
+          badge: 'rgba(16,185,129,0.2)',
+          badgeText: '#6EE7B7',
+          grad: 'linear-gradient(135deg, #10B981, #06B6D4)'
+        },
+        sunset: {
+          bg: '#140812',
+          accent: '#F43F5E',
+          accent2: '#F59E0B',
+          badge: 'rgba(244,63,94,0.2)',
+          badgeText: '#FDA4AF',
+          grad: 'linear-gradient(135deg, #F43F5E, #F59E0B)'
+        }
+      };
+
+      const auraState = {
+        theme: 'obsidiana',
+        brand: 'AURA — Craft Coffee & Bakery',
+        promo: '⚡ 15% OFF retirando en el local · Pedí sin filas',
+        products: [
+          { id: 1, name: 'Flat White Especialidad', price: 4900, available: true, icon: '☕', desc: 'Doble espresso de origen con leche sedosa.' },
+          { id: 2, name: 'Croissant de Pistacho', price: 5800, available: true, icon: '🥐', desc: 'Hojaldre francés relleno de crema artesanal.' },
+          { id: 3, name: 'Box Brunch Para Dos', price: 22500, available: true, icon: '✨', desc: '2 cafés + 2 laminados + avocado toast.' },
+          { id: 4, name: 'Torta Vasca Quemada', price: 6900, available: false, icon: '🍰', desc: 'Cheesecake cremoso con frutos rojos.' }
+        ],
+        orders: [
+          { id: '#1042', item: '2x Flat White Especialidad', total: 9800, status: 'En preparación' },
+          { id: '#1041', item: '1x Box Brunch Para Dos', total: 18500, status: 'Listo' }
+        ]
+      };
+
+      function buildAuraHtml() {
+        const th = AURA_THEMES[auraState.theme] || AURA_THEMES.obsidiana;
+        const cards = auraState.products.map(function (p) {
+          return (
+            '<div style="background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.12);border-radius:18px;padding:16px;display:flex;flex-direction:column;justify-content:space-between;opacity:' + (p.available ? '1' : '0.5') + ';">' +
+              '<div>' +
+                '<div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:10px;">' +
+                  '<span style="font-size:28px;">' + p.icon + '</span>' +
+                  '<span style="font-size:10px;font-weight:800;padding:3px 8px;border-radius:999px;background:' + (p.available ? th.badge : 'rgba(244,63,94,0.25)') + ';color:' + (p.available ? th.badgeText : '#FDA4AF') + ';">' + (p.available ? 'DISPONIBLE' : 'AGOTADO') + '</span>' +
+                '</div>' +
+                '<h5 style="font-weight:800;font-size:15px;color:#FFFFFF;margin:0 0 4px 0;">' + p.name + '</h5>' +
+                '<p style="font-size:12px;color:#94A3B8;margin:0 0 12px 0;">' + p.desc + '</p>' +
+              '</div>' +
+              '<div style="display:flex;align-items:center;justify-content:space-between;gap:8px;">' +
+                '<span style="font-weight:800;font-size:16px;color:#FFFFFF;">' + formatARS(p.price) + '</span>' +
+                (p.available
+                  ? '<button type="button" data-aura-order="' + p.id + '" style="background:' + th.grad + ';color:#FFFFFF;border:none;padding:7px 12px;border-radius:10px;font-size:11px;font-weight:800;cursor:pointer;">Pedir ahora</button>'
+                  : '<span style="font-size:11px;color:#FDA4AF;font-weight:700;">Sin stock</span>') +
+              '</div>' +
+            '</div>'
+          );
+        }).join('');
+
+        return (
+          '<div style="background:' + th.bg + ';color:#FFFFFF;min-height:100%;font-family:Inter,system-ui,sans-serif;">' +
+            '<div style="background:' + th.badge + ';color:' + th.badgeText + ';text-align:center;padding:8px 14px;font-size:11px;font-weight:700;border-bottom:1px solid rgba(255,255,255,0.08);">' + auraState.promo + '</div>' +
+            '<div style="padding:26px 22px;border-bottom:1px solid rgba(255,255,255,0.08);">' +
+              '<span style="display:inline-block;padding:4px 10px;border-radius:999px;background:' + th.badge + ';color:' + th.badgeText + ';font-size:10px;font-weight:800;letter-spacing:0.06em;text-transform:uppercase;margin-bottom:10px;">Web Moderna · Pedidos en Vivo</span>' +
+              '<h4 style="font-size:24px;font-weight:800;margin:0 0 8px 0;line-height:1.15;">' + auraState.brand + '</h4>' +
+              '<p style="font-size:13px;color:#CBD5E1;margin:0;max-width:460px;">Diseño futurista, carga instantánea y sistema de pedidos conectado en vivo con el tablero del local.</p>' +
+            '</div>' +
+            '<div style="padding:20px 22px;">' +
+              '<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:14px;">' + cards + '</div>' +
+            '</div>' +
+          '</div>'
+        );
+      }
+
+      function renderAuraWeb() {
+        const html = buildAuraHtml();
+        document.getElementById('d4-web-viewport').innerHTML = html;
+        const fsModal = document.getElementById('d4-fs-modal');
+        if (fsModal && !fsModal.classList.contains('hidden')) {
+          document.getElementById('d4-fs-viewport').innerHTML = html;
+        }
+      }
+
+      function renderAuraAdmin() {
+        const wrap = document.getElementById('d4-admin-products');
+        wrap.innerHTML = auraState.products.map(function (p) {
+          return (
+            '<div class="surface rounded-2xl p-3 space-y-2">' +
+              '<div class="flex items-center gap-2">' +
+                '<input type="text" data-edit-name="' + p.id + '" value="' + p.name.replace(/"/g, '&quot;') + '" class="flex-1 min-w-0 px-2.5 py-1.5 rounded-lg themed-input text-xs font-bold" />' +
+                '<input type="number" step="100" data-edit-price="' + p.id + '" value="' + p.price + '" class="w-20 px-2 py-1.5 rounded-lg themed-input text-xs font-bold" />' +
+              '</div>' +
+              '<button type="button" data-toggle-stock="' + p.id + '" class="px-2.5 py-1 rounded-lg text-[10px] font-extrabold cursor-pointer ' +
+                (p.available ? 'bg-emerald-500/15 text-[#10B981]' : 'bg-rose-500/15 text-rose-500') + '">' +
+                (p.available ? '● Disponible (tocar para agotar)' : '● Agotado (tocar para activar)') +
+              '</button>' +
+            '</div>'
+          );
+        }).join('');
+      }
+
+      function renderAuraOrders() {
+        const rev = auraState.orders.reduce(function (acc, o) { return acc + o.total; }, 0);
+        document.getElementById('d4-stat-count').textContent = auraState.orders.length;
+        document.getElementById('d4-stat-rev').textContent = formatARS(rev);
+        document.getElementById('d4-orders-badge').textContent = auraState.orders.length;
+
+        const list = document.getElementById('d4-orders-list');
+        list.innerHTML = auraState.orders.map(function (o, idx) {
+          const badgeClass = o.status === 'Nuevo'
+            ? 'bg-amber-500/20 text-amber-500'
+            : (o.status === 'En preparación' ? 'bg-indigo-500/20 text-[#6366F1]' : 'bg-emerald-500/20 text-[#10B981]');
+          return (
+            '<div class="surface rounded-2xl p-3 flex items-center justify-between gap-2">' +
+              '<div class="min-w-0">' +
+                '<span class="font-display font-extrabold text-xs text-main">' + o.id + '</span>' +
+                '<p class="text-xs text-sub truncate">' + o.item + '</p>' +
+              '</div>' +
+              '<div class="text-right shrink-0">' +
+                '<span class="block font-display font-extrabold text-xs text-main mb-1">' + formatARS(o.total) + '</span>' +
+                '<button type="button" data-cycle-order="' + idx + '" class="px-2.5 py-1 rounded-lg text-[10px] font-extrabold cursor-pointer ' + badgeClass + '">' + o.status + ' ↻</button>' +
+              '</div>' +
+            '</div>'
+          );
+        }).join('');
+      }
+
+      function openAuraNewTab() {
+        const htmlDoc =
+          '<!DOCTYPE html><html lang="es-AR"><head><meta charset="UTF-8">' +
+          '<meta name="viewport" content="width=device-width,initial-scale=1.0">' +
+          '<title>' + auraState.brand + ' — Demo LB. Digital</title>' +
+          '<style>body{margin:0;background:#070B14;color:#fff;font-family:system-ui,sans-serif;}</style>' +
+          '</head><body><div style="max-width:960px;margin:0 auto;">' +
+          buildAuraHtml() +
+          '</div></body></html>';
+        const blob = new Blob([htmlDoc], { type: 'text/html;charset=utf-8' });
+        const url = URL.createObjectURL(blob);
+        window.open(url, '_blank', 'noopener,noreferrer');
+      }
+
+      // =======================================================
+      // 6. REGISTRO DE EVENTOS EN DOMCONTENTLOADED
+      // =======================================================
+      document.addEventListener('DOMContentLoaded', function () {
+        initTheme();
+
+        // Tabs de las 4 Demos
+        document.querySelectorAll('.demo-tab-btn').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            selectDemoTab(btn.getAttribute('data-demo-tab'));
+          });
+        });
+
+        // Demo 1 eventos
+        document.getElementById('rubro-buttons').addEventListener('click', function (e) {
+          const btn = e.target.closest('.rubro-btn');
+          if (!btn) return;
+          d1State.rubro = btn.getAttribute('data-rubro');
+          d1State.category = 'Todos';
+          d1State.cart = {};
+          d1State.cart[RUBROS[d1State.rubro].products[0].id] = 1;
+          renderDemo1();
+        });
+
+        document.getElementById('d1-categories').addEventListener('click', function (e) {
+          const btn = e.target.closest('.d1-cat-btn');
+          if (!btn) return;
+          d1State.category = btn.getAttribute('data-d1-cat');
+          renderDemo1();
+        });
+
+        document.getElementById('d1-products-grid').addEventListener('click', function (e) {
+          const addBtn = e.target.closest('[data-d1-add]');
+          const decBtn = e.target.closest('[data-d1-dec]');
+          if (addBtn) {
+            const id = Number(addBtn.getAttribute('data-d1-add'));
+            d1State.cart[id] = (d1State.cart[id] || 0) + 1;
+            renderDemo1();
+          } else if (decBtn) {
+            const id = Number(decBtn.getAttribute('data-d1-dec'));
+            d1State.cart[id] = (d1State.cart[id] || 1) - 1;
+            if (d1State.cart[id] <= 0) delete d1State.cart[id];
+            renderDemo1();
+          }
+        });
+
+        document.getElementById('d1-clear-cart').addEventListener('click', function () {
+          d1State.cart = {};
+          renderDemo1();
+        });
+
+        document.getElementById('d1-send-wa').addEventListener('click', function () {
+          const msg = document.getElementById('d1-wa-preview').textContent;
+          window.open('https://wa.me/' + WA_NUMBER + '?text=' + encodeURIComponent(msg), '_blank', 'noopener,noreferrer');
+        });
+
+        // Demo 2 eventos
+        document.getElementById('d2-chat-form').addEventListener('submit', function (e) {
+          e.preventDefault();
+          const inp = document.getElementById('d2-chat-input');
+          sendIaQuery(inp.value);
+          inp.value = '';
+        });
+
+        document.getElementById('d2-quick-prompts').addEventListener('click', function (e) {
+          const btn = e.target.closest('.d2-prompt-btn');
+          if (btn) sendIaQuery(btn.getAttribute('data-prompt'));
+        });
+
+        document.getElementById('d2-reset-chat').addEventListener('click', resetIaChat);
+
+        document.querySelectorAll('.d2-sample-btn').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            document.getElementById('d2-train-input').value = btn.getAttribute('data-train-sample');
+          });
+        });
+
+        document.getElementById('d2-train-form').addEventListener('submit', function (e) {
+          e.preventDefault();
+          const inp = document.getElementById('d2-train-input');
+          const val = inp.value.trim();
+          if (!val) return;
+          d2Rules.push(val);
+          inp.value = '';
+          renderIaRules();
+          showToast('¡Regla aprendida por la IA! Probá preguntarle ahora.');
+        });
+
+        // Demo 3 eventos
+        const btnBefore = document.getElementById('d3-btn-before');
+        const btnAfter = document.getElementById('d3-btn-after');
+        btnBefore.addEventListener('click', function () {
+          document.getElementById('d3-view-before').classList.remove('hidden');
+          document.getElementById('d3-view-after').classList.add('hidden');
+          btnBefore.className = 'px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-rose-600 text-white cursor-pointer transition-all';
+          btnAfter.className = 'px-4 py-2 rounded-xl text-xs sm:text-sm font-bold text-sub cursor-pointer transition-all';
+        });
+        btnAfter.addEventListener('click', function () {
+          document.getElementById('d3-view-before').classList.add('hidden');
+          document.getElementById('d3-view-after').classList.remove('hidden');
+          btnAfter.className = 'px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-[#10B981] text-white cursor-pointer transition-all';
+          btnBefore.className = 'px-4 py-2 rounded-xl text-xs sm:text-sm font-bold text-sub cursor-pointer transition-all';
+        });
+
+        document.getElementById('d3-sim-scan').addEventListener('click', function () {
+          document.getElementById('d3-qr-step1').classList.add('hidden');
+          document.getElementById('d3-qr-step2').classList.remove('hidden');
+        });
+        document.getElementById('d3-sim-submit').addEventListener('click', function () {
+          document.getElementById('d3-qr-step2').classList.add('hidden');
+          document.getElementById('d3-qr-step3').classList.remove('hidden');
+        });
+        document.getElementById('d3-sim-reset').addEventListener('click', function () {
+          document.getElementById('d3-qr-step3').classList.add('hidden');
+          document.getElementById('d3-qr-step1').classList.remove('hidden');
+        });
+
+        // Demo 4 eventos
+        document.querySelectorAll('.aura-theme-btn').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            auraState.theme = btn.getAttribute('data-aura-theme');
+            document.querySelectorAll('.aura-theme-btn').forEach(function (b) {
+              const active = b === btn;
+              b.className = active
+                ? 'aura-theme-btn px-2.5 py-1.5 rounded-lg text-[11px] font-bold bg-[#6366F1] text-white cursor-pointer'
+                : 'aura-theme-btn px-2.5 py-1.5 rounded-lg text-[11px] font-bold text-sub cursor-pointer';
+            });
+            renderAuraWeb();
+          });
+        });
+
+        document.querySelectorAll('.d4-view-btn').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            const mode = btn.getAttribute('data-d4-view');
+            const colWeb = document.getElementById('d4-col-web');
+            const colAdmin = document.getElementById('d4-col-admin');
+            document.querySelectorAll('.d4-view-btn').forEach(function (b) {
+              b.className = b === btn
+                ? 'd4-view-btn px-2.5 py-1.5 rounded-lg text-[11px] font-bold bg-[#0F172A] text-white cursor-pointer'
+                : 'd4-view-btn px-2.5 py-1.5 rounded-lg text-[11px] font-bold text-sub cursor-pointer';
+            });
+            if (mode === 'split') {
+              colWeb.className = 'lg:col-span-7';
+              colAdmin.className = 'lg:col-span-5 surface-2 rounded-3xl p-4 sm:p-5';
+            } else if (mode === 'web') {
+              colWeb.className = 'lg:col-span-12';
+              colAdmin.className = 'hidden';
+            } else {
+              colWeb.className = 'hidden';
+              colAdmin.className = 'lg:col-span-12 surface-2 rounded-3xl p-4 sm:p-5';
+            }
+          });
+        });
+
+        // Sub-pestañas Panel Dueño
+        const subEdit = document.getElementById('d4-subtab-edit');
+        const subOrders = document.getElementById('d4-subtab-orders');
+        subEdit.addEventListener('click', function () {
+          document.getElementById('d4-subpanel-edit').classList.remove('hidden');
+          document.getElementById('d4-subpanel-orders').classList.add('hidden');
+          subEdit.className = 'py-2.5 px-3 rounded-xl text-xs font-extrabold bg-[#6366F1] text-white cursor-pointer';
+          subOrders.className = 'py-2.5 px-3 rounded-xl text-xs font-extrabold surface text-main cursor-pointer flex items-center justify-center gap-1.5';
+        });
+        subOrders.addEventListener('click', function () {
+          document.getElementById('d4-subpanel-edit').classList.add('hidden');
+          document.getElementById('d4-subpanel-orders').classList.remove('hidden');
+          subOrders.className = 'py-2.5 px-3 rounded-xl text-xs font-extrabold bg-[#6366F1] text-white cursor-pointer flex items-center justify-center gap-1.5';
+          subEdit.className = 'py-2.5 px-3 rounded-xl text-xs font-extrabold surface text-main cursor-pointer';
+        });
+
+        document.getElementById('d4-input-brand').addEventListener('input', function (e) {
+          auraState.brand = e.target.value;
+          renderAuraWeb();
+        });
+        document.getElementById('d4-input-promo').addEventListener('input', function (e) {
+          auraState.promo = e.target.value;
+          renderAuraWeb();
+        });
+
+        document.getElementById('d4-add-product').addEventListener('click', function () {
+          auraState.products.unshift({
+            id: Date.now(),
+            name: 'Producto Nuevo',
+            price: 7500,
+            available: true,
+            icon: '⚡',
+            desc: 'Agregado en vivo desde tu panel.'
+          });
+          renderAuraAdmin();
+          renderAuraWeb();
+          showToast('Producto agregado a la web al instante');
+        });
+
+        document.getElementById('d4-admin-products').addEventListener('input', function (e) {
+          const nameId = e.target.getAttribute('data-edit-name');
+          const priceId = e.target.getAttribute('data-edit-price');
+          if (nameId) {
+            const p = auraState.products.find(function (x) { return x.id === Number(nameId); });
+            if (p) { p.name = e.target.value; renderAuraWeb(); }
+          } else if (priceId) {
+            const p = auraState.products.find(function (x) { return x.id === Number(priceId); });
+            if (p) { p.price = Math.max(0, Number(e.target.value) || 0); renderAuraWeb(); }
+          }
+        });
+
+        document.getElementById('d4-admin-products').addEventListener('click', function (e) {
+          const btn = e.target.closest('[data-toggle-stock]');
+          if (!btn) return;
+          const p = auraState.products.find(function (x) { return x.id === Number(btn.getAttribute('data-toggle-stock')); });
+          if (p) {
+            p.available = !p.available;
+            renderAuraAdmin();
+            renderAuraWeb();
+          }
+        });
+
+        function handleAuraOrderClick(e) {
+          const btn = e.target.closest('[data-aura-order]');
+          if (!btn) return;
+          const p = auraState.products.find(function (x) { return x.id === Number(btn.getAttribute('data-aura-order')); });
+          if (!p) return;
+          const newId = '#' + (1043 + auraState.orders.length);
+          auraState.orders.unshift({ id: newId, item: '1x ' + p.name, total: p.price, status: 'Nuevo' });
+          renderAuraOrders();
+          showToast('🔔 Pedido ' + newId + ' recibido en "Pedidos Entrantes"');
+        }
+        document.getElementById('d4-web-viewport').addEventListener('click', handleAuraOrderClick);
+        document.getElementById('d4-fs-viewport').addEventListener('click', handleAuraOrderClick);
+
+        document.getElementById('d4-orders-list').addEventListener('click', function (e) {
+          const btn = e.target.closest('[data-cycle-order]');
+          if (!btn) return;
+          const idx = Number(btn.getAttribute('data-cycle-order'));
+          const flow = ['Nuevo', 'En preparación', 'Listo'];
+          const cur = auraState.orders[idx].status;
+          auraState.orders[idx].status = flow[(flow.indexOf(cur) + 1) % flow.length];
+          renderAuraOrders();
+        });
+
+        document.getElementById('d4-btn-fullscreen').addEventListener('click', function () {
+          document.getElementById('d4-fs-modal').classList.remove('hidden');
+          renderAuraWeb();
+        });
+        document.getElementById('d4-fs-close').addEventListener('click', function () {
+          document.getElementById('d4-fs-modal').classList.add('hidden');
+        });
+        document.getElementById('d4-btn-newtab').addEventListener('click', openAuraNewTab);
+        document.getElementById('d4-fs-newtab').addEventListener('click', openAuraNewTab);
+
+        // FAQ Acordeón
+        document.querySelectorAll('.faq-btn').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            const body = btn.nextElementSibling;
+            const arrow = btn.querySelector('.faq-arrow');
+            const isHidden = body.classList.contains('hidden');
+            document.querySelectorAll('.faq-body').forEach(function (b) { b.classList.add('hidden'); });
+            document.querySelectorAll('.faq-arrow').forEach(function (a) { a.style.transform = 'rotate(0deg)'; });
+            if (isHidden) {
+              body.classList.remove('hidden');
+              if (arrow) arrow.style.transform = 'rotate(180deg)';
+            }
+          });
+        });
+
+        // Render inicial
+        renderDemo1();
+        resetIaChat();
+        renderAuraAdmin();
+        renderAuraWeb();
+        renderAuraOrders();
+      });
+    })();
+  </script>
+</body>
+</html>
